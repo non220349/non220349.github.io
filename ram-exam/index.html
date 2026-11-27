@@ -1,0 +1,897 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>YUEHUA | ห้องเรียนรามฯ</title>
+<link rel="icon" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<style>
+:root{--navy:#102b4e;--blue:#2477d4;--blue2:#145bb4;--sky:#eaf5ff;--pale:#f5faff;--ink:#172334;--muted:#6b7c93;--line:#dce8f4;--ok:#187044;--okbg:#e9f8ef;--bad:#a43e25;--badbg:#fff1ed;--shadow:0 12px 32px rgba(25,72,120,.09)}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Noto Sans Thai",Tahoma,sans-serif;background:var(--pale);color:var(--ink);-webkit-tap-highlight-color:transparent}
+button{font:inherit}
+svg.i{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+header{height:70px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 clamp(16px,4vw,56px);position:sticky;top:0;z-index:20}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;color:var(--navy);letter-spacing:1.5px;cursor:pointer;font-size:17px}
+.logo{width:44px;height:44px;border-radius:12px;background:#fff;border:1px solid var(--line);display:grid;place-items:center;overflow:hidden}
+.logo img{width:100%;height:100%;object-fit:contain}
+.hbtn{border:1px solid var(--line);background:#fff;color:var(--blue2);border-radius:11px;padding:8px 12px;display:flex;gap:7px;align-items:center;font-size:13px;font-weight:700;cursor:pointer}
+.hbtn:hover{border-color:#9bc9f5}
+main{max-width:1240px;margin:0 auto;padding:40px clamp(16px,4vw,40px) 70px}
+.eyebrow{color:var(--blue);font-size:12px;font-weight:800;letter-spacing:1.7px;text-transform:uppercase}
+h1{font-size:clamp(26px,3.6vw,38px);line-height:1.25;margin:8px 0;color:var(--navy)}
+.intro{color:var(--muted);margin:0 0 24px;line-height:1.7}
+.page{display:none}.page.active{display:block}
+.loading{padding:60px 0;text-align:center;color:var(--muted)}
+.spin{width:28px;height:28px;border:3px solid var(--line);border-top-color:var(--blue);border-radius:50%;animation:sp 1s linear infinite;margin:0 auto 12px}
+@keyframes sp{to{transform:rotate(360deg)}}
+/* login */
+.login-wrap{min-height:calc(100vh - 20px);display:grid;place-items:center;padding:30px 16px}
+.login-card{background:#fff;border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);padding:30px 26px;width:100%;max-width:430px}
+.login-card .logo{width:72px;height:72px;border-radius:18px;margin-bottom:14px}
+.field{margin-bottom:14px}.field label{display:block;font-size:13px;font-weight:700;color:var(--navy);margin-bottom:6px}
+.field input,.field select,.field textarea{width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:11px;font:inherit;font-size:16px;background:#fff;outline:none;color:var(--ink)}
+.field textarea{font-size:15px;line-height:1.6}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--blue);box-shadow:0 0 0 3px #2477d41c}
+.consent{display:flex;gap:10px;font-size:12.5px;color:var(--muted);line-height:1.6;background:var(--pale);border:1px solid var(--line);border-radius:11px;padding:11px 12px;margin:4px 0 16px;cursor:pointer}
+.consent input{accent-color:var(--blue);margin-top:3px;width:17px;height:17px;flex:none}
+.btn{border:0;border-radius:11px;background:var(--blue);color:#fff;padding:12px 18px;font-weight:700;cursor:pointer;display:inline-flex;gap:8px;align-items:center;justify-content:center}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.full{width:100%}.btn.ghost{background:#fff;color:var(--blue2);border:1px solid var(--line)}.btn.sm{padding:8px 12px;font-size:13px;border-radius:9px}
+.btn.danger{background:#fff;color:var(--bad);border:1px solid #f2cfc4}
+.hint{font-size:12px;color:var(--muted);margin-top:12px;text-align:center}
+.err{color:var(--bad);font-size:13px;margin-top:10px;text-align:center;min-height:18px}
+/* home */
+.search-wrap{max-width:460px;position:relative;margin:4px 0 24px}
+.search-wrap input{width:100%;padding:13px 16px 13px 44px;border:1px solid var(--line);border-radius:13px;background:#fff;font:inherit;font-size:16px;outline:none}
+.search-wrap input:focus{border-color:var(--blue);box-shadow:0 0 0 3px #2477d41c}
+.search-wrap svg{position:absolute;left:14px;top:14px;color:#7b91aa}
+.resume{background:linear-gradient(120deg,#102b4e,#1c568e);color:#fff;border-radius:18px;padding:20px 22px;display:flex;align-items:center;gap:16px;margin-bottom:30px;cursor:pointer;box-shadow:var(--shadow);border:0;width:100%;text-align:left}
+.resume .ic{width:48px;height:48px;border-radius:14px;background:#ffffff22;display:grid;place-items:center;flex:none}
+.resume small{color:#bcdcff;font-size:12px;display:block;margin-bottom:2px}.resume b{font-size:16px;line-height:1.45}
+.resume .go{margin-left:auto;background:#fff;color:var(--navy);border-radius:10px;padding:9px 14px;font-weight:700;font-size:13px;white-space:nowrap}
+.section-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.section-head h2{font-size:18px;color:var(--navy);margin:0}.count{font-size:12px;color:var(--muted)}
+.subject-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.subject-card{background:#fff;border:1px solid var(--line);border-radius:17px;padding:20px;text-align:left;cursor:pointer;box-shadow:0 3px 12px #183c5c08;transition:.2s;position:relative;overflow:hidden;display:flex;flex-direction:column}
+.subject-card:before{content:"";position:absolute;width:120px;height:120px;border-radius:50%;background:var(--sky);right:-40px;top:-44px}
+.subject-card:hover{transform:translateY(-3px);box-shadow:var(--shadow);border-color:#9bc9f5}
+.s-icon{position:absolute;right:16px;top:16px;width:46px;height:46px;border-radius:13px;background:#fff;border:1px solid var(--line);display:grid;place-items:center;color:var(--blue2);overflow:hidden;flex:none}
+.s-icon img{width:100%;height:100%;object-fit:cover}.s-icon svg.i{width:23px;height:23px}
+.subject-code{font-size:20px;font-weight:800;color:var(--navy);position:relative}
+.subject-name{font-size:14.5px;color:var(--ink);margin-top:8px;position:relative;font-weight:600;padding-right:46px;line-height:1.45}
+.subject-en{font-size:12px;color:var(--muted);margin-top:3px;position:relative;line-height:1.45}
+.prog{margin-top:auto;padding-top:16px}.prog-top{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-bottom:6px}
+.bar{height:7px;background:#edf3f9;border-radius:20px;overflow:hidden}.bar span{display:block;height:100%;background:var(--blue);border-radius:20px;transition:.3s}
+.subject-foot{display:flex;justify-content:space-between;align-items:center;margin-top:16px;font-size:12.5px;color:var(--blue);font-weight:700}
+.empty{color:var(--muted);padding:25px;text-align:center;background:#fff;border:1px dashed var(--line);border-radius:14px}
+/* course */
+.back{border:0;background:transparent;color:var(--blue);font-weight:700;cursor:pointer;padding:0;margin-bottom:22px;display:flex;align-items:center;gap:6px}
+.course-top{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;margin-bottom:22px}
+.course-code{font-size:13px;color:var(--blue);font-weight:800;letter-spacing:1px}
+.course-title{margin:6px 0 3px;font-size:30px;color:var(--navy)}.course-desc{color:var(--muted);font-size:14px}
+.course-pill{background:#e4f2ff;color:#1767b8;padding:9px 13px;border-radius:30px;font-size:12px;font-weight:800;white-space:nowrap}
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin-bottom:22px}
+.tab{border:0;background:transparent;padding:13px 20px;color:var(--muted);font-weight:700;cursor:pointer;border-bottom:3px solid transparent;display:flex;gap:7px;align-items:center;white-space:nowrap}
+.tab.active{color:var(--blue);border-color:var(--blue)}
+.panel-heading{display:flex;justify-content:space-between;align-items:center;margin:0 0 14px;gap:10px;flex-wrap:wrap}
+.panel-heading h3{margin:0;color:var(--navy);font-size:18px}.subtle{font-size:12px;color:var(--muted)}
+.lesson-list{display:flex;flex-direction:column;gap:10px}
+.lesson{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.lesson summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:13px;padding:15px 17px}
+.lesson summary::-webkit-details-marker{display:none}
+.lesson-no{width:36px;height:36px;border-radius:11px;background:var(--sky);color:#1767b8;display:grid;place-items:center;font-weight:800;font-size:13px;flex:none}
+.lesson.seen .lesson-no{background:var(--blue);color:#fff}
+.lesson-name{font-weight:700;color:var(--navy);flex:1;line-height:1.45}
+.lesson-meta{font-size:12px;color:var(--muted);white-space:nowrap}
+.chev{color:var(--blue);transition:.2s}.lesson[open] .chev{transform:rotate(180deg)}
+.lesson-body{padding:0 17px 17px 66px}
+.clip-tabs{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:10px}
+.clip-tab{border:1px solid var(--line);background:#fff;border-radius:30px;padding:6px 12px;font-size:12.5px;cursor:pointer;color:var(--muted);font-weight:600}
+.clip-tab.active{background:var(--blue);border-color:var(--blue);color:#fff}
+.video{aspect-ratio:16/9;background:linear-gradient(135deg,#102b4e,#1c568e);border-radius:12px;display:grid;place-items:center;color:#fff;text-align:center;padding:20px;overflow:hidden}
+.video.has{padding:0;background:#000}.video iframe{width:100%;height:100%;border:0}
+.play{width:58px;height:58px;border-radius:50%;background:#ffffff25;border:1px solid #ffffff75;display:grid;place-items:center;margin:0 auto 12px}
+.video small{display:block;color:#c7e4ff;margin-top:6px;font-size:12px}
+.note{margin-top:12px;background:var(--pale);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:14px;line-height:1.75;white-space:pre-line}
+.note b{color:var(--navy);display:flex;gap:6px;align-items:center;margin-bottom:3px}
+.pdf-link{display:inline-flex;gap:8px;align-items:center;margin-top:10px;color:var(--blue2);font-weight:700;font-size:13.5px;text-decoration:none;border:1px solid var(--line);background:#fff;border-radius:10px;padding:9px 13px}
+/* practice */
+.pick-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.pick{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 15px;display:flex;gap:12px;align-items:center;cursor:pointer;text-align:left}
+.pick:hover{border-color:#9bc9f5}.pick:disabled{opacity:.55;cursor:default}
+.pick .t{flex:1;font-weight:700;color:var(--navy);font-size:14px;line-height:1.45}.pick .t small{display:block;color:var(--muted);font-weight:500;font-size:12px;margin-top:2px}
+.score-chip{font-size:12px;font-weight:800;padding:5px 9px;border-radius:20px;background:#edf3f9;color:var(--muted);white-space:nowrap}
+.score-chip.good{background:var(--okbg);color:var(--ok)}.score-chip.mid{background:#fff6e0;color:#946200}.score-chip.low{background:var(--badbg);color:var(--bad)}
+.pick.mix{grid-column:1/-1;background:linear-gradient(120deg,#eaf5ff,#fff);border-color:#b9dbfa}
+.quiz-wrap{display:grid;grid-template-columns:240px 1fr;gap:16px;align-items:start}
+.side,.card{background:#fff;border:1px solid var(--line);border-radius:15px;padding:19px}
+.side{position:sticky;top:86px}
+.side h4{margin:0 0 8px;color:var(--navy);line-height:1.45}.side p{font-size:13px;color:var(--muted);line-height:1.6;margin:0}
+.progress{height:7px;background:#edf3f9;border-radius:20px;overflow:hidden;margin:14px 0 8px}.progress span{display:block;width:0;height:100%;background:var(--blue);transition:.2s}
+.q-label{font-size:12px;color:var(--blue);font-weight:800;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.q-label .src{color:var(--muted);font-weight:600}
+.question{font-size:17px;line-height:1.65;color:var(--navy);font-weight:700;margin:9px 0 16px}
+.choices{display:grid;gap:9px}
+.choice{border:1px solid var(--line);border-radius:11px;padding:11px 13px;cursor:pointer;display:flex;gap:11px;align-items:flex-start;font-size:15px;line-height:1.55;background:#fff;text-align:left;width:100%;color:var(--ink)}
+.choice .n{width:26px;height:26px;border-radius:8px;background:var(--sky);color:var(--blue2);display:grid;place-items:center;font-weight:800;font-size:12.5px;flex:none}
+.choice:hover{border-color:#8bbff0;background:#f7fbff}
+.choice.selected{border-color:var(--blue);background:#edf6ff}.choice.selected .n{background:var(--blue);color:#fff}
+.choice.correct{border-color:#7fcf9f;background:var(--okbg)}.choice.correct .n{background:#2c9a5b;color:#fff}
+.choice.wrong{border-color:#efb3a2;background:var(--badbg)}.choice.wrong .n{background:#c9573a;color:#fff}
+div.choice{cursor:default}
+.feedback{margin-top:14px;padding:13px 14px;border-radius:11px;font-size:14px;line-height:1.75;display:none}
+.feedback.show{display:block}.feedback.correct{background:var(--okbg);color:#14573a}.feedback.wrong{background:var(--badbg);color:#8a3520}
+.feedback b{display:block;margin-bottom:3px}
+.easy{margin-top:8px;background:#ffffffb0;border-radius:9px;padding:8px 10px;font-size:13.5px}
+.quiz-actions{display:flex;justify-content:space-between;align-items:center;margin-top:17px;gap:10px}
+.exam-list{display:grid;gap:10px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.exam-item{background:#fff;border:1px solid var(--line);border-radius:14px;padding:15px 16px;display:flex;align-items:center;gap:13px;cursor:pointer;text-align:left;width:100%}
+.exam-item:hover{border-color:#9bc9f5}
+.yr{width:56px;height:56px;border-radius:13px;background:var(--navy);color:#fff;display:grid;place-items:center;align-content:center;text-align:center;font-weight:800;font-size:14px;line-height:1.15;flex:none}
+.yr small{display:block;font-size:10px;color:#a9cdf5;font-weight:600;margin-top:2px}
+.exam-item .t{flex:1;font-weight:700;color:var(--navy);line-height:1.45}.exam-item .t small{display:block;color:var(--muted);font-weight:500;font-size:12px}
+.exam-sheet .eq{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 17px;margin-bottom:11px}
+.exam-sheet .eq .question{font-size:16px;margin:4px 0 12px}
+.sticky-submit{position:sticky;bottom:12px;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);padding:11px 14px;display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:14px;z-index:5}
+.result-hero{background:linear-gradient(120deg,#102b4e,#1c568e);color:#fff;border-radius:18px;padding:22px;display:flex;gap:20px;align-items:center;margin-bottom:16px;flex-wrap:wrap}
+.big{font-size:42px;font-weight:800;line-height:1}.big small{font-size:18px;color:#bcdcff}
+.filter{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 12px}
+.filter button{border:1px solid var(--line);background:#fff;border-radius:30px;padding:6px 13px;font-size:13px;font-weight:700;color:var(--muted);cursor:pointer}
+.filter button.active{background:var(--navy);color:#fff;border-color:var(--navy)}
+/* scores */
+.stat-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:18px}
+.stat{background:#fff;border:1px solid var(--line);border-radius:14px;padding:15px}
+.stat small{font-size:12px;color:var(--muted);display:block}.stat b{font-size:24px;color:var(--navy)}
+.chart-card{background:#fff;border:1px solid var(--line);border-radius:15px;padding:18px;margin-bottom:16px}
+.chart-card h3{margin:0 0 4px;color:var(--navy);font-size:16px}.chart-card .subtle{display:block;margin-bottom:12px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.hbars{display:grid;gap:9px}.hb{display:grid;grid-template-columns:170px 1fr 44px;gap:10px;align-items:center;font-size:12.5px}
+.hb .lab{color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.hb .val{text-align:right;font-weight:800;color:var(--navy)}
+.hb .track{height:12px;background:#edf3f9;border-radius:20px;overflow:hidden}.hb .track span{display:block;height:100%;border-radius:20px}
+.seg{display:inline-flex;background:#edf3f9;border-radius:11px;padding:3px;gap:2px;margin-bottom:16px;flex-wrap:wrap}
+.seg button{border:0;background:transparent;padding:8px 13px;border-radius:9px;font-weight:700;color:var(--muted);cursor:pointer;font-size:13px}
+.seg button.active{background:#fff;color:var(--blue2);box-shadow:0 1px 4px #183c5c14}
+.wrong-item{border-top:1px solid var(--line);padding:11px 0;font-size:13.5px;line-height:1.6;display:flex;gap:10px;align-items:flex-start}
+.wrong-item:first-of-type{border-top:0}
+.tag{font-size:11px;background:var(--sky);color:var(--blue2);border-radius:6px;padding:2px 7px;font-weight:700;white-space:nowrap}
+footer{text-align:center;color:#91a1b3;font-size:12px;padding:22px;display:flex;justify-content:center;align-items:center;gap:10px}
+.admin-dot{border:0;background:transparent;color:#b3c2d3;cursor:pointer;padding:6px;border-radius:8px;display:grid;place-items:center}
+.admin-dot:hover{color:var(--blue);background:#fff}
+/* admin */
+.admin-layout{display:grid;grid-template-columns:220px 1fr;gap:18px;align-items:start}
+.anav{background:#fff;border:1px solid var(--line);border-radius:15px;padding:8px;position:sticky;top:86px}
+.anav button{width:100%;border:0;background:transparent;text-align:left;padding:11px 12px;border-radius:10px;cursor:pointer;color:var(--muted);font-weight:700;display:flex;gap:10px;align-items:center}
+.anav button.active{background:var(--sky);color:var(--blue2)}
+.apanel{display:none}.apanel.active{display:block}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.list-row{background:#fff;border:1px solid var(--line);border-radius:13px;padding:12px 14px;display:flex;align-items:center;gap:12px;margin-bottom:9px}
+.list-row .t{flex:1;min-width:0}.list-row .t b{color:var(--navy);display:block;line-height:1.45}.list-row .t small{color:var(--muted)}
+.icon-pick{display:grid;grid-template-columns:repeat(8,1fr);gap:7px;margin-bottom:10px}
+.icon-pick button{aspect-ratio:1;border:1px solid var(--line);background:#fff;border-radius:10px;display:grid;place-items:center;cursor:pointer;color:var(--blue2)}
+.icon-pick button.active{border-color:var(--blue);background:var(--sky);box-shadow:0 0 0 2px #2477d433}
+.upload{border:1.5px dashed #b9d4ee;border-radius:11px;padding:12px;display:flex;gap:10px;align-items:center;justify-content:center;color:var(--blue2);font-weight:700;font-size:13px;cursor:pointer;background:var(--pale)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.clip-row{display:grid;grid-template-columns:1fr 1.4fr 40px;gap:8px;margin-bottom:8px}
+.clip-row input{padding:10px 12px;border:1px solid var(--line);border-radius:10px;font:inherit;font-size:15px;min-width:0}
+.icon-btn{border:1px solid var(--line);background:#fff;border-radius:10px;width:40px;min-height:40px;display:grid;place-items:center;cursor:pointer;color:var(--muted);flex:none}
+.icon-btn:hover{color:var(--blue2);border-color:#9bc9f5}
+.qrow{background:#fff;border:1px solid var(--line);border-radius:12px;padding:11px 13px;margin-bottom:8px;display:flex;gap:10px;align-items:flex-start;font-size:13.5px;line-height:1.55}
+.qrow .t{flex:1;min-width:0}.qrow .t small{color:var(--muted);display:block}
+table{width:100%;border-collapse:collapse;font-size:13px;background:#fff}
+th,td{border-bottom:1px solid var(--line);padding:10px 9px;text-align:left;white-space:nowrap}
+th{color:var(--muted);font-weight:700;font-size:12px;background:var(--pale)}
+.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:13px}
+.modal{position:fixed;inset:0;background:#0b1e3866;display:none;place-items:center;z-index:50;padding:16px}
+.modal.show{display:grid}
+.modal-box{background:#fff;border-radius:18px;padding:22px;width:100%;max-width:620px;max-height:90vh;overflow:auto}
+.modal-box.wide{max-width:1000px}
+.modal-box h3{margin:0 0 14px;color:var(--navy)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(30px);background:var(--navy);color:#fff;padding:11px 18px;border-radius:12px;font-size:13.5px;opacity:0;transition:.25s;z-index:60;pointer-events:none;max-width:90vw;text-align:center}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.bulk-help{font-size:12.5px;color:var(--muted);background:var(--pale);border:1px solid var(--line);border-radius:10px;padding:10px 12px;line-height:1.7;margin-bottom:10px;white-space:pre-line}
+.import-box{background:#fff;border:1.5px dashed #9bc9f5;border-radius:15px;padding:18px;margin-bottom:16px}
+/* tablet (iPad) keeps the desktop layout; only phones switch to stacked */
+@media(max-width:1000px){.subject-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.stat-row{grid-template-columns:repeat(2,minmax(0,1fr))}.two{grid-template-columns:1fr}}
+@media(max-width:680px){
+ .quiz-wrap,.admin-layout{grid-template-columns:1fr}.side{position:static}
+ .course-top{display:block}.course-pill{display:inline-block;margin-top:10px}
+ .anav{position:static;display:flex;overflow-x:auto;gap:4px}.anav button{white-space:nowrap;width:auto}
+ .exam-list,.pick-grid{grid-template-columns:1fr}
+ header{height:62px}.brand{font-size:15px}.logo{width:40px;height:40px}.hbtn span{display:none}
+ main{padding:26px 15px 60px}.subject-grid{grid-template-columns:1fr}
+ .lesson-body{padding:0 13px 14px}.lesson summary{padding:13px}.lesson-meta{display:none}
+ .course-title{font-size:23px}
+ .tab{flex:1;justify-content:center;padding:12px 4px;font-size:13px;gap:5px}.tab svg.i{width:17px;height:17px}
+ .hb{grid-template-columns:96px 1fr 40px}.grid2{grid-template-columns:1fr}
+ .clip-row{grid-template-columns:1fr 40px}.clip-row input:nth-child(2){grid-column:1}.clip-row .icon-btn{grid-column:2;grid-row:1/3}
+ .list-row{flex-wrap:wrap}.list-row .t{flex-basis:calc(100% - 60px)}
+ .resume .go{display:none}.icon-pick{grid-template-columns:repeat(6,1fr)}.question{font-size:16px}
+}
+</style>
+</head>
+<body>
+
+<header id="hdr" style="display:none">
+  <div class="brand" onclick="go('home')"><div class="logo"><img src="logo.png" alt="悦华"></div><span>YUEHUA</span></div>
+  <div class="row" style="gap:8px">
+    <button class="hbtn" onclick="myScores()"><svg class="i"><use href="#i-chart"/></svg><span>คะแนนของฉัน</span></button>
+    <button class="hbtn" onclick="logout()" title="ออกจากระบบ"><svg class="i"><use href="#i-logout"/></svg></button>
+  </div>
+</header>
+
+<section id="p-login" class="page">
+  <div class="login-wrap"><form class="login-card" onsubmit="event.preventDefault();login()">
+    <div class="logo"><img src="logo.png" alt="悦华"></div>
+    <div class="eyebrow">YUEHUA · RAMKHAMHAENG</div>
+    <h1 style="font-size:26px">เข้าสู่ห้องเรียน</h1>
+    <p class="intro" style="margin-bottom:18px">กรอกข้อมูลครั้งเดียว เครื่องนี้จะจำไว้ให้ ถ้าเปลี่ยนเครื่องให้ใส่อีเมลและเบอร์เดิม คะแนนจะกลับมาครบ</p>
+    <div class="field"><label for="lgNick">ชื่อเล่น</label><input id="lgNick" autocomplete="nickname" placeholder="เช่น นนท์"></div>
+    <div class="field"><label for="lgEmail">อีเมล</label><input id="lgEmail" type="email" autocomplete="email" placeholder="name@email.com"></div>
+    <div class="field"><label for="lgPhone">เบอร์โทร</label><input id="lgPhone" type="tel" inputmode="numeric" autocomplete="tel" placeholder="08x-xxx-xxxx"></div>
+    <label class="consent"><input type="checkbox" id="lgPdpa"><span>ยินยอมให้ YUEHUA เก็บชื่อเล่น อีเมล และเบอร์โทร เพื่อบันทึกคะแนนและความคืบหน้าการเรียนเท่านั้น ไม่เปิดเผยต่อบุคคลอื่น (PDPA)</span></label>
+    <button class="btn full" id="lgBtn">เข้าสู่ห้องเรียน <svg class="i"><use href="#i-arrow"/></svg></button>
+    <div class="err" id="lgErr"></div>
+  </form></div>
+</section>
+
+<main id="mainWrap" style="display:none">
+<section id="p-home" class="page">
+  <div class="eyebrow">YOUR LEARNING SPACE</div>
+  <h1>สวัสดี <span id="hiNick"></span> เลือกวิชาที่ต้องการเรียน</h1>
+  <p class="intro">รวมวิดีโอ แบบฝึกหัดรายบท และข้อสอบจริงย้อนหลังไว้ในที่เดียว</p>
+  <div id="resumeBox"></div>
+  <div class="search-wrap"><svg class="i"><use href="#i-search"/></svg><input id="searchInput" type="search" placeholder="ค้นหารหัสหรือชื่อวิชา เช่น POL 1101"></div>
+  <div class="section-head"><h2>รายวิชาของฉัน</h2><span class="count" id="subjCount"></span></div>
+  <div class="subject-grid" id="subjectGrid"></div>
+  <div class="empty" id="emptyState" style="display:none"></div>
+</section>
+
+<section id="p-course" class="page">
+  <button class="back" onclick="go('home')"><svg class="i"><use href="#i-back"/></svg>กลับไปหน้ารายวิชา</button>
+  <div class="course-top">
+    <div><div class="course-code">COURSE / <span id="cCode"></span></div><h1 class="course-title" id="cTitle"></h1><div class="course-desc" id="cEn"></div></div>
+    <span class="course-pill" id="cPill"></span>
+  </div>
+  <div class="tabs">
+    <button class="tab active" data-t="video" onclick="ctab('video')"><svg class="i"><use href="#i-play"/></svg>Video</button>
+    <button class="tab" data-t="practice" onclick="ctab('practice')"><svg class="i"><use href="#i-pen"/></svg>แบบฝึกหัดรายบท</button>
+    <button class="tab" data-t="exam" onclick="ctab('exam')"><svg class="i"><use href="#i-file"/></svg>ข้อสอบจริง</button>
+  </div>
+  <div id="t-video" class="tpanel"></div>
+  <div id="t-practice" class="tpanel" style="display:none"></div>
+  <div id="t-exam" class="tpanel" style="display:none"></div>
+</section>
+
+<section id="p-scores" class="page">
+  <button class="back" onclick="backFromScores()"><svg class="i"><use href="#i-back"/></svg><span id="scoreBack">กลับไปหน้ารายวิชา</span></button>
+  <div class="eyebrow">MY PROGRESS</div>
+  <h1 id="scoreTitle">คะแนนของฉัน</h1>
+  <p class="intro">ดูว่าบทไหนแม่นแล้ว บทไหนยังต้องทบทวน</p>
+  <div class="seg" id="scoreSeg"></div>
+  <div id="scoreBody"></div>
+</section>
+
+<section id="p-admin" class="page">
+  <div class="row" style="justify-content:space-between;margin-bottom:18px">
+    <div><div class="eyebrow">BACK OFFICE</div><h1 style="margin:4px 0 0;font-size:28px">หลังบ้าน</h1></div>
+    <div class="row"><button class="btn ghost sm" onclick="go(learner?'home':'login')"><svg class="i"><use href="#i-back"/></svg>กลับหน้าเว็บ</button><button class="btn ghost sm" onclick="adminLogout()"><svg class="i"><use href="#i-logout"/></svg>ออกจากหลังบ้าน</button></div>
+  </div>
+  <div class="admin-layout">
+    <nav class="anav">
+      <button class="active" data-a="subj" onclick="atab('subj')"><svg class="i"><use href="#i-book"/></svg>รายวิชา</button>
+      <button data-a="lesson" onclick="atab('lesson')"><svg class="i"><use href="#i-play"/></svg>บทเรียน & วิดีโอ</button>
+      <button data-a="quiz" onclick="atab('quiz')"><svg class="i"><use href="#i-pen"/></svg>ข้อสอบ</button>
+      <button data-a="users" onclick="atab('users')"><svg class="i"><use href="#i-users"/></svg>ผู้เรียน & คะแนน</button>
+    </nav>
+    <div>
+      <div class="apanel active" id="a-subj"></div>
+      <div class="apanel" id="a-lesson"></div>
+      <div class="apanel" id="a-quiz"></div>
+      <div class="apanel" id="a-users"></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer id="ftr">YUEHUA · Ramkhamhaeng Study Space <button class="admin-dot" onclick="openAdmin()" title="หลังบ้าน" aria-label="หลังบ้าน"><svg class="i" style="width:16px;height:16px"><use href="#i-lock"/></svg></button></footer>
+
+<div class="modal" id="modal"><div class="modal-box" id="modalBox"></div></div>
+<div class="toast" id="toast"></div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
+ <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+ <symbol id="i-back" viewBox="0 0 24 24"><path d="M19 12H5M11 18l-6-6 6-6"/></symbol>
+ <symbol id="i-play" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m10 8.5 5.5 3.5-5.5 3.5z"/></symbol>
+ <symbol id="i-pen" viewBox="0 0 24 24"><path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16z"/><path d="m13.5 6.5 4 4"/></symbol>
+ <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></symbol>
+ <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V4M4 20h16"/><path d="M8 16v-4M12 16V8M16 16v-6"/></symbol>
+ <symbol id="i-logout" viewBox="0 0 24 24"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3M10 16l-4-4 4-4M6 12h10"/></symbol>
+ <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></symbol>
+ <symbol id="i-chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+ <symbol id="i-note" viewBox="0 0 24 24"><path d="M5 4h14v16H5z"/><path d="M9 8h6M9 12h6M9 16h3"/></symbol>
+ <symbol id="i-shuffle" viewBox="0 0 24 24"><path d="M16 4h4v4M20 4l-7 7M4 20l6-6M16 20h4v-4M4 4l16 16"/></symbol>
+ <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M3 20a6 6 0 0 1 12 0M16 4.5a3.5 3.5 0 0 1 0 7M21 20a6 6 0 0 0-4-5.6"/></symbol>
+ <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5M9 7h6"/></symbol>
+ <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+ <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></symbol>
+ <symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16z"/></symbol>
+ <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 16V4M7 9l5-5 5 5M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></symbol>
+ <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v12M7 11l5 5 5-5M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></symbol>
+ <symbol id="i-retry" viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.3-5.6M4 4v4h4"/></symbol>
+ <symbol id="i-up" viewBox="0 0 24 24"><path d="m6 15 6-6 6 6"/></symbol>
+ <symbol id="s-landmark" viewBox="0 0 24 24"><path d="M3 21h18M5 21V10M9.5 21V10M14.5 21V10M19 21V10M2 10l10-6 10 6z"/></symbol>
+ <symbol id="s-scale" viewBox="0 0 24 24"><path d="M12 4v16M7 20h10M4 7h16M7 7l-3 7a3 3 0 0 0 6 0zM17 7l-3 7a3 3 0 0 0 6 0z"/></symbol>
+ <symbol id="s-smile" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8.5 14.5a4.5 4.5 0 0 0 7 0M9 9.5h.01M15 9.5h.01"/></symbol>
+ <symbol id="s-bulb" viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></symbol>
+ <symbol id="s-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></symbol>
+ <symbol id="s-book" viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5M9 7h6"/></symbol>
+ <symbol id="s-chart" viewBox="0 0 24 24"><path d="M4 20V4M4 20h16M7 15l4-4 3 3 5-6"/></symbol>
+ <symbol id="s-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M3 20a6 6 0 0 1 12 0M16 4.5a3.5 3.5 0 0 1 0 7M21 20a6 6 0 0 0-4-5.6"/></symbol>
+ <symbol id="s-flag" viewBox="0 0 24 24"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></symbol>
+ <symbol id="s-cpu" viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10" rx="2"/><path d="M10 3v4M14 3v4M10 17v4M14 17v4M3 10h4M3 14h4M17 10h4M17 14h4"/></symbol>
+ <symbol id="s-leaf" viewBox="0 0 24 24"><path d="M5 19C5 10 11 5 20 4c-1 9-6 15-15 15zM5 19l7-7"/></symbol>
+ <symbol id="s-coins" viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v6c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12v6c0 1.7 3.1 3 7 3s7-1.3 7-3v-6"/></symbol>
+ <symbol id="s-chat" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></symbol>
+ <symbol id="s-shield" viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/></symbol>
+ <symbol id="s-cap" viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c0 1.5 2.7 3 6 3s6-1.5 6-3v-5M22 9v6"/></symbol>
+ <symbol id="s-pen" viewBox="0 0 24 24"><path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16z"/></symbol>
+</svg>
+
+<script>
+{
+const SB_URL='https://zjmyvxhaqglsrexyoqat.supabase.co';
+const SB_KEY='sb_publishable_HMC8BUr8SZRqkNdhE7R5Wg_-FAg240t';
+const ADMIN_EMAIL='admin@admin.yuehua.app';
+const SEEDS=['pol1101.json','ram1141.json','ram1201.json'];
+const sb=supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:true,storageKey:'ramexam-admin'}});
+const ICONS=['landmark','scale','smile','bulb','globe','book','chart','users','flag','cpu','leaf','coins','chat','shield','cap','pen'];
+const ic=(id,cls='i')=>`<svg class="${cls}"><use href="#${id}"/></svg>`;
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=id=>document.getElementById(id);
+const ls={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}},del:k=>{try{localStorage.removeItem(k)}catch(e){}}};
+const pad=n=>String(n).padStart(2,'0');
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+
+let D={subjects:[],chapters:[],clips:[],qsets:[],counts:{}};
+let learner=null,state=null,cur=null,scoreOwner=null;
+const qcache={};
+
+function toast(m){const t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('show'),2600)}
+function modal(html,wide){const b=$('modalBox');b.className='modal-box'+(wide?' wide':'');b.innerHTML=html;$('modal').classList.add('show')}
+function closeModal(){$('modal').classList.remove('show')}
+window.closeModal=closeModal;
+$('modal').addEventListener('click',e=>{if(e.target.id==='modal')closeModal()});
+const loading=(el,msg='กำลังโหลด...')=>{el.innerHTML=`<div class="loading"><div class="spin"></div>${msg}</div>`};
+
+/* ---------- data ---------- */
+async function loadAll(){
+ const [s,c,k,q,n]=await Promise.all([
+  sb.from('subjects').select('*').order('sort').order('created_at'),
+  sb.from('chapters').select('*').order('no'),
+  sb.from('clips').select('*').order('sort').order('id'),
+  sb.from('qsets').select('*').order('sort').order('id'),
+  sb.rpc('qset_counts')]);
+ for(const r of [s,c,k,q,n]) if(r.error) throw r.error;
+ D.subjects=s.data;D.chapters=c.data;D.clips=k.data;D.qsets=q.data;D.counts={};(n.data||[]).forEach(r=>D.counts[r.set_id]=Number(r.n));
+}
+const chaptersOf=sid=>D.chapters.filter(c=>c.subject_id===sid).sort((a,b)=>a.no-b.no);
+const clipsOf=cid=>D.clips.filter(c=>c.chapter_id===cid);
+const chSet=cid=>D.qsets.find(q=>q.kind==='ch'&&q.chapter_id===cid);
+const examsOf=sid=>D.qsets.filter(q=>q.subject_id===sid&&q.kind==='exam');
+async function questionsOf(setIds){
+ const need=setIds.filter(id=>!qcache[id]);
+ if(need.length){
+  let all=[],from=0;
+  while(true){const r=await sb.from('questions').select('*').in('set_id',need).order('set_id').order('no').order('id').range(from,from+999);if(r.error)throw r.error;all=all.concat(r.data);if(r.data.length<1000)break;from+=1000}
+  need.forEach(id=>qcache[id]=[]);all.forEach(q=>qcache[q.set_id].push(q));
+ }
+ return setIds.flatMap(id=>qcache[id]);
+}
+async function questionsById(ids){
+ if(!ids.length)return[];const r=await sb.from('questions').select('*').in('id',ids.slice(0,300));if(r.error)throw r.error;return r.data;
+}
+
+/* ---------- navigation ---------- */
+function go(p){
+ document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));
+ const isLogin=p==='login';
+ $('hdr').style.display=isLogin||!learner?'none':'';
+ $('mainWrap').style.display=isLogin?'none':'';
+ $(p==='login'?'p-login':'p-'+p).classList.add('active');
+ if(p==='home'){scoreOwner=null;renderHome()}
+ if(p==='scores')renderScores();
+ window.scrollTo(0,0);
+}
+window.go=go;
+
+/* ---------- learner ---------- */
+async function login(){
+ const n=$('lgNick').value.trim(),e=$('lgEmail').value.trim(),p=$('lgPhone').value.trim();$('lgErr').textContent='';
+ if(!n||!e||!p){$('lgErr').textContent='กรอกชื่อเล่น อีเมล และเบอร์ให้ครบก่อนนะ';return}
+ if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e)){$('lgErr').textContent='รูปแบบอีเมลไม่ถูกต้อง';return}
+ if(p.replace(/\D/g,'').length<9){$('lgErr').textContent='เบอร์โทรไม่ครบ';return}
+ if(!$('lgPdpa').checked){$('lgErr').textContent='ติ๊กยินยอม PDPA ก่อนนะ';return}
+ $('lgBtn').disabled=true;
+ const r=await sb.rpc('learner_login',{p_nick:n,p_email:e,p_phone:p});
+ $('lgBtn').disabled=false;
+ if(r.error){$('lgErr').textContent='เข้าสู่ระบบไม่สำเร็จ ลองใหม่อีกครั้ง';return}
+ ls.set('ramexam-token',r.data.token);await startLearner(r.data.token);
+}
+window.login=login;
+async function startLearner(token){
+ loading($('subjectGrid'));
+ const r=await sb.rpc('learner_state',{p_token:token});
+ if(r.error||!r.data){ls.del('ramexam-token');go('login');return}
+ learner={token};state=normState(r.data);
+ go('home');
+}
+function normState(d){return{nick:d.nick,last:d.last_chapter,seen:new Set(d.seen||[]),wrongs:new Set(d.wrongs||[]),attempts:(d.attempts||[]).map(a=>({...a,at:new Date(a.at)}))}}
+function logout(){ls.del('ramexam-token');learner=null;state=null;go('login')}
+window.logout=logout;
+
+/* ---------- home ---------- */
+const subjIcon=s=>s.img?`<img src="${esc(s.img)}" alt="">`:ic('s-'+(ICONS.includes(s.icon)?s.icon:'book'));
+function renderHome(){
+ if(!state)return;
+ $('hiNick').textContent=state.nick;
+ const q=($('searchInput').value||'').toLowerCase().replace(/\s/g,'');
+ const list=D.subjects.filter(s=>(s.code+s.th+s.en).toLowerCase().replace(/\s/g,'').includes(q));
+ $('subjCount').textContent=D.subjects.length+' วิชา';
+ $('subjectGrid').innerHTML=list.map(s=>{
+  const chs=chaptersOf(s.id),n=chs.filter(c=>state.seen.has(c.id)).length,t=chs.length||1,pc=Math.round(n/t*100);
+  return `<button class="subject-card" onclick="openCourse('${s.id}')">
+   <div class="s-icon">${subjIcon(s)}</div><div class="subject-code">${esc(s.code)}</div>
+   <div class="subject-name">${esc(s.th)}</div><div class="subject-en">${esc(s.en)}</div>
+   <div class="prog"><div class="prog-top"><span>เรียนแล้ว ${n}/${chs.length} บท</span><span>${pc}%</span></div><div class="bar"><span style="width:${pc}%"></span></div></div>
+   <div class="subject-foot"><span>เข้าสู่รายวิชา</span>${ic('i-arrow')}</div></button>`}).join('');
+ const em=$('emptyState');
+ if(!D.subjects.length){em.style.display='block';em.textContent='ยังไม่มีรายวิชา'}else if(!list.length){em.style.display='block';em.textContent='ไม่พบรายวิชาที่ค้นหา'}else em.style.display='none';
+ const lc=D.chapters.find(c=>c.id===state.last);
+ if(lc){const s=D.subjects.find(x=>x.id===lc.subject_id);$('resumeBox').innerHTML=s?`<button class="resume" onclick="openCourse('${s.id}',${lc.id})"><span class="ic">${ic('i-play')}</span><span><small>เรียนต่อจากล่าสุด · ${esc(s.code)}</small><b>บทที่ ${lc.no} ${esc(lc.name)}</b></span><span class="go">เรียนต่อ</span></button>`:''}else $('resumeBox').innerHTML='';
+}
+$('searchInput').addEventListener('input',renderHome);
+
+/* ---------- course ---------- */
+function openCourse(id,openCh){
+ cur=D.subjects.find(s=>s.id===id);if(!cur)return;
+ $('cCode').textContent=cur.code;$('cTitle').textContent=cur.th;$('cEn').textContent=cur.en;
+ $('cPill').textContent=chaptersOf(id).length+' บท · ข้อสอบจริง '+examsOf(id).length+' ชุด';
+ go('course');ctab('video',openCh);
+}
+window.openCourse=openCourse;
+function ctab(t,openCh){
+ document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.t===t));
+ ['video','practice','exam'].forEach(x=>$('t-'+x).style.display=x===t?'':'none');
+ if(t==='video')renderVideo(openCh);if(t==='practice')renderPracticeList();if(t==='exam')renderExamList();
+}
+window.ctab=ctab;
+function ytId(u){const m=String(u||'').match(/(?:youtu\.be\/|v=|embed\/|shorts\/|live\/)([\w-]{11})/);return m?m[1]:(/^[\w-]{11}$/.test(u||'')?u:'')}
+function videoInner(k){const id=ytId(k&&k.yt);return id?`<iframe src="https://www.youtube-nocookie.com/embed/${id}" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen title="${esc(k.title)}"></iframe>`:`<div><div class="play">${ic('i-play')}</div><strong>${esc(k?k.title:'ยังไม่มีวิดีโอ')}</strong><small>ยังไม่ได้ใส่วิดีโอสำหรับบทนี้</small></div>`}
+function renderVideo(openCh){
+ const chs=chaptersOf(cur.id);
+ $('t-video').innerHTML=`<div class="panel-heading"><h3>วิดีโอแยกตามบทเรียน</h3><span class="subtle">กดที่แต่ละบทเพื่อเปิดวิดีโอ</span></div>
+ <div class="lesson-list">${chs.map(c=>{const k=clipsOf(c.id);return `<details class="lesson ${state.seen.has(c.id)?'seen':''}" id="les${c.id}" ${openCh===c.id?'open':''} data-id="${c.id}">
+  <summary><span class="lesson-no">${pad(c.no)}</span><span class="lesson-name">บทที่ ${c.no} ${esc(c.name)}</span><span class="lesson-meta">${k.length?'วิดีโอ '+k.length+' ตอน':'ยังไม่มีวิดีโอ'}</span><svg class="i chev"><use href="#i-chev"/></svg></summary>
+  <div class="lesson-body">
+   ${k.length>1?`<div class="clip-tabs">${k.map((x,j)=>`<button class="clip-tab ${j?'':'active'}" data-c="${c.id}" data-j="${j}">${esc(x.title||'ตอนที่ '+(j+1))}</button>`).join('')}</div>`:''}
+   <div class="video ${k[0]&&ytId(k[0].yt)?'has':''}" id="vid${c.id}" data-lazy="1"></div>
+   ${c.note?`<div class="note"><b>${ic('i-note')}โน้ตประจำบท</b>${esc(c.note)}</div>`:''}
+   ${c.pdf?`<a class="pdf-link" href="${esc(c.pdf)}" target="_blank" rel="noopener">${ic('i-file')}เปิด PDF สรุปบทที่ ${c.no}</a>`:''}
+  </div></details>`}).join('')}</div>${chs.length?'':'<div class="empty">ยังไม่มีบทเรียน</div>'}`;
+ document.querySelectorAll('#t-video details').forEach(d=>{
+  d.addEventListener('toggle',()=>{if(d.open)openLesson(+d.dataset.id,d)});
+  if(d.open)openLesson(+d.dataset.id,d);
+ });
+ document.querySelectorAll('#t-video .clip-tab').forEach(b=>b.addEventListener('click',()=>{
+  const cid=+b.dataset.c,j=+b.dataset.j;b.parentNode.querySelectorAll('.clip-tab').forEach(x=>x.classList.remove('active'));b.classList.add('active');
+  const k=clipsOf(cid)[j],v=$('vid'+cid);v.classList.toggle('has',!!ytId(k.yt));v.innerHTML=videoInner(k)}));
+ if(openCh)setTimeout(()=>{const el=$('les'+openCh);el&&el.scrollIntoView({behavior:'smooth',block:'start'})},80);
+}
+function openLesson(cid,el){
+ const v=$('vid'+cid);if(v&&v.dataset.lazy){v.dataset.lazy='';v.innerHTML=videoInner(clipsOf(cid)[0])}
+ el.classList.add('seen');
+ if(!state.seen.has(cid)||state.last!==cid){state.seen.add(cid);state.last=cid;sb.rpc('learner_seen',{p_token:learner.token,p_chapter:cid}).then(()=>{})}
+}
+
+/* ---------- practice ---------- */
+const pctOf=a=>Math.round(a.score/a.total*100);
+function bestFor(sid,kind,setId){const a=state.attempts.filter(x=>x.s===sid&&x.kind===kind&&(setId==null||x.set===setId));return a.length?Math.max(...a.map(pctOf)):null}
+const chip=p=>p==null?'<span class="score-chip">ยังไม่ทำ</span>':`<span class="score-chip ${p>=80?'good':p>=60?'mid':'low'}">ดีที่สุด ${p}%</span>`;
+function renderPracticeList(){
+ const chs=chaptersOf(cur.id);
+ const total=chs.reduce((t,c)=>{const s=chSet(c.id);return t+(s?D.counts[s.id]||0:0)},0);
+ $('t-practice').innerHTML=`<div class="panel-heading"><h3>แบบฝึกหัดรายบท</h3><span class="subtle">คัดจากข้อสอบจริงตามเนื้อหาแต่ละบท · เฉลยทันทีทีละข้อ</span></div>
+ <div class="pick-grid">
+  <button class="pick mix" onclick="startQuiz('mix')" ${total?'':'disabled'}><span class="lesson-no">${ic('i-shuffle')}</span><span class="t">สุ่มรวมทุกบท<small>สุ่ม ${Math.min(20,total)} ข้อจากทุกบทของวิชานี้</small></span>${chip(bestFor(cur.id,'mix'))}</button>
+  ${chs.map(c=>{const s=chSet(c.id),n=s?D.counts[s.id]||0:0;return `<button class="pick" onclick="startQuiz(${c.id})" ${n?'':'disabled'}><span class="lesson-no">${pad(c.no)}</span><span class="t">บทที่ ${c.no} ${esc(c.name)}<small>${n?n+' ข้อ':'ยังไม่มีข้อสอบ'}</small></span>${n?chip(s?bestFor(cur.id,'ch',s.id):null):''}</button>`}).join('')}
+ </div>`;
+}
+let Q={};
+async function startQuiz(k,list,title){
+ const box=$('t-practice');loading(box,'กำลังเตรียมข้อสอบ...');
+ try{
+  let qs,setId=null,kind;
+  if(list){qs=list;kind='wrong'}
+  else if(k==='mix'){const ids=chaptersOf(cur.id).map(c=>chSet(c.id)).filter(Boolean).map(s=>s.id);qs=shuffle(await questionsOf(ids)).slice(0,20);kind='mix';title='สุ่มรวมทุกบท'}
+  else{const c=D.chapters.find(x=>x.id===k),s=chSet(k);setId=s.id;qs=shuffle(await questionsOf([s.id]));kind='ch';title='บทที่ '+c.no+' '+c.name}
+  if(!qs.length){box.innerHTML='<div class="empty">ยังไม่มีข้อสอบ</div>';return}
+  Q={k,kind,setId,list:qs,i:0,score:0,sel:null,checked:false,title,wrong:[],right:[]};
+ }catch(e){box.innerHTML='<div class="empty">โหลดข้อสอบไม่สำเร็จ ลองใหม่อีกครั้ง</div>';return}
+ box.innerHTML=`<button class="back" onclick="renderPracticeList()">${ic('i-back')}เลือกบทอื่น</button>
+ <div class="quiz-wrap"><aside class="side"><h4>${esc(Q.title)}</h4><p>ตอบแล้วดูเฉลยพร้อมคำอธิบายทันที ข้อที่ตอบผิดจะเก็บไว้ในหน้า “คะแนนของฉัน” ให้กลับมาทำซ้ำ</p>
+ <div class="progress"><span id="qBar"></span></div><div class="subtle" id="qProg"></div></aside>
+ <div class="card"><div class="q-label"><span id="qLab"></span><span class="src" id="qSrc"></span></div><div class="question" id="qText"></div><div class="choices" id="qCh"></div><div class="feedback" id="qFb"></div>
+ <div class="quiz-actions"><span class="subtle" id="qScore"></span><button class="btn" id="qBtn" onclick="qNext()" disabled>ตรวจคำตอบ</button></div></div></div>`;
+ qRender();
+}
+window.startQuiz=startQuiz;window.renderPracticeList=renderPracticeList;
+function qRender(){
+ const q=Q.list[Q.i];Q.sel=null;Q.checked=false;
+ $('qLab').textContent='ข้อ '+(Q.i+1);$('qSrc').textContent=q.src?'มาจาก: '+q.src:'';$('qText').textContent=q.q;
+ $('qCh').innerHTML=q.c.map((c,j)=>`<button class="choice" data-j="${j}"><span class="n">${j+1}</span><span>${esc(c)}</span></button>`).join('');
+ $('qCh').querySelectorAll('.choice').forEach(b=>b.addEventListener('click',()=>{if(Q.checked)return;Q.sel=+b.dataset.j;$('qCh').querySelectorAll('.choice').forEach(x=>x.classList.remove('selected'));b.classList.add('selected');$('qBtn').disabled=false}));
+ $('qFb').className='feedback';$('qBtn').disabled=true;$('qBtn').textContent='ตรวจคำตอบ';
+ $('qProg').textContent='ข้อ '+(Q.i+1)+' จาก '+Q.list.length;$('qBar').style.width=(Q.i/Q.list.length*100)+'%';$('qScore').textContent='ตอบถูก '+Q.score+' ข้อ';
+}
+const explain=q=>`${q.why?esc(q.why):''}${q.easy?`<div class="easy"><b style="display:inline">สรุปง่ายๆ</b> ${esc(q.easy)}</div>`:''}`;
+async function qNext(){
+ if(Q.sel===null)return;const q=Q.list[Q.i];
+ if(!Q.checked){Q.checked=true;const ok=Q.sel===q.a;if(ok){Q.score++;Q.right.push(q.id)}else Q.wrong.push(q.id);
+  const bs=$('qCh').querySelectorAll('.choice');bs[q.a]&&bs[q.a].classList.add('correct');if(!ok)bs[Q.sel].classList.add('wrong');
+  $('qFb').className='feedback show '+(ok?'correct':'wrong');$('qFb').innerHTML=`<b>${ok?'ถูกต้อง':'ยังไม่ถูก คำตอบคือข้อ '+(q.a+1)}</b>${explain(q)}`;
+  $('qScore').textContent='ตอบถูก '+Q.score+' ข้อ';$('qBtn').textContent=Q.i===Q.list.length-1?'ดูผลคะแนน':'ข้อถัดไป';return}
+ if(Q.i<Q.list.length-1){Q.i++;qRender();window.scrollTo({top:$('t-practice').offsetTop-80,behavior:'smooth'});return}
+ await saveAttempt(Q.kind,Q.setId,Q.score,Q.list.length,Q.wrong,Q.right);
+ const pc=Math.round(Q.score/Q.list.length*100),again=Q.kind==='wrong'?'myScores()':`startQuiz(${Q.k==='mix'?"'mix'":Q.k})`;
+ $('t-practice').innerHTML=`<div class="result-hero"><div class="big">${Q.score}<small> / ${Q.list.length}</small></div><div><b style="font-size:17px">${esc(Q.title)}</b><div style="color:#bcdcff;font-size:13px;margin-top:4px">${pc>=80?'แม่นมาก ไปบทต่อไปได้เลย':pc>=60?'ใกล้แล้ว ทบทวนข้อที่ผิดอีกนิด':'ลองกลับไปดูวิดีโอบทนี้อีกรอบ แล้วมาทำใหม่'}</div></div></div>
+ <div class="row">${Q.kind==='wrong'?'':`<button class="btn" onclick="${again}">${ic('i-retry')}ทำอีกครั้ง</button>`}<button class="btn ghost" onclick="renderPracticeList()">เลือกบทอื่น</button><button class="btn ghost" onclick="myScores()">${ic('i-chart')}ดูคะแนนของฉัน</button></div>`;
+}
+window.qNext=qNext;
+async function saveAttempt(kind,setId,score,total,wrong,right){
+ state.attempts.push({s:cur.id,set:setId,kind,score,total,at:new Date()});
+ wrong.forEach(id=>state.wrongs.add(id));right.forEach(id=>state.wrongs.delete(id));
+ const r=await sb.rpc('learner_attempt',{p_token:learner.token,p_subject:cur.id,p_set:setId,p_kind:kind,p_score:score,p_total:total,p_wrong:wrong,p_right:right});
+ if(r.error)toast('บันทึกคะแนนไม่สำเร็จ ตรวจสอบอินเทอร์เน็ตแล้วลองใหม่');
+}
+
+/* ---------- real exams ---------- */
+function semYear(name){const y=(name.match(/(\d{4})/)||[])[1]||'';let s='';const m=name.match(/ภาค\s*(ฤดูร้อน|ซ่อม\s*\d|\d)/);if(m)s=m[1].replace(/\s/g,' ');return{y,s}}
+function renderExamList(){
+ const ex=examsOf(cur.id);
+ $('t-exam').innerHTML=`<div class="panel-heading"><h3>ข้อสอบจริงรายปี</h3><span class="subtle">ทำทั้งชุดแบบสอบจริง ไม่จับเวลา ดูเฉลยตอนกดส่ง</span></div>
+ <div class="exam-list">${ex.map(e=>{const {y,s}=semYear(e.name),n=D.counts[e.id]||0;return `<button class="exam-item" onclick="startExam(${e.id})" ${n?'':'disabled'}><span class="yr">${y?esc(y):ic('i-file')}${s?`<small>${s.length<3?'ภาค '+esc(s):esc(s)}</small>`:''}</span><span class="t">${esc(e.name)}<small>${n} ข้อ</small></span>${chip(bestFor(cur.id,'exam',e.id))}</button>`}).join('')}</div>${ex.length?'':'<div class="empty">ยังไม่มีข้อสอบจริง</div>'}`;
+}
+window.renderExamList=renderExamList;
+let E={};
+async function startExam(id){
+ const box=$('t-exam');loading(box,'กำลังโหลดข้อสอบ...');
+ let qs;try{qs=await questionsOf([id])}catch(e){box.innerHTML='<div class="empty">โหลดข้อสอบไม่สำเร็จ</div>';return}
+ const set=D.qsets.find(s=>s.id===id);E={id,ans:{},list:qs,name:set.name,warned:false};
+ box.innerHTML=`<button class="back" onclick="if(confirmLeave())renderExamList()">${ic('i-back')}เลือกชุดอื่น</button>
+ <div class="panel-heading"><h3>${esc(set.name)}</h3><span class="subtle">เลือกคำตอบที่ถูกต้องที่สุดเพียงคำตอบเดียว</span></div>
+ <div class="exam-sheet">${qs.map((q,n)=>`<div class="eq"><div class="q-label"><span>ข้อ ${n+1}</span></div><div class="question">${esc(q.q)}</div><div class="choices">${q.c.map((c,j)=>`<button class="choice" data-q="${n}" data-j="${j}"><span class="n">${j+1}</span><span>${esc(c)}</span></button>`).join('')}</div></div>`).join('')}</div>
+ <div class="sticky-submit"><span class="subtle" id="eCount">ตอบแล้ว 0/${qs.length} ข้อ</span><button class="btn" onclick="eSubmit()">ส่งคำตอบ</button></div>`;
+ box.querySelectorAll('.choice').forEach(b=>b.addEventListener('click',()=>{const n=+b.dataset.q;E.ans[n]=+b.dataset.j;box.querySelectorAll(`.choice[data-q="${n}"]`).forEach(x=>x.classList.remove('selected'));b.classList.add('selected');$('eCount').textContent='ตอบแล้ว '+Object.keys(E.ans).length+'/'+E.list.length+' ข้อ'}));
+}
+window.startExam=startExam;
+window.confirmLeave=()=>{if(!Object.keys(E.ans||{}).length)return true;if(E.leaveWarn)return true;E.leaveWarn=1;toast('คำตอบที่ทำไว้จะหายไป กดอีกครั้งเพื่อออก');return false};
+async function eSubmit(){
+ const miss=E.list.length-Object.keys(E.ans).length;
+ if(miss&&!E.warned){E.warned=true;toast('ยังไม่ได้ตอบ '+miss+' ข้อ กดส่งอีกครั้งเพื่อยืนยัน');return}
+ let sc=0;const wrong=[],right=[];
+ E.list.forEach((q,n)=>{if(E.ans[n]===q.a){sc++;right.push(q.id)}else wrong.push(q.id)});
+ await saveAttempt('exam',E.id,sc,E.list.length,wrong,right);
+ renderExamResult(sc,'all');
+}
+window.eSubmit=eSubmit;
+function renderExamResult(sc,filter){
+ const box=$('t-exam'),items=E.list.map((q,n)=>({q,n,a:E.ans[n]})).filter(x=>filter==='all'||(filter==='wrong'?x.a!==x.q.a:x.a===x.q.a));
+ E.sc=sc;
+ box.innerHTML=`<button class="back" onclick="renderExamList()">${ic('i-back')}เลือกชุดอื่น</button>
+ <div class="result-hero"><div class="big">${sc}<small> / ${E.list.length}</small></div><div><b style="font-size:17px">${esc(E.name)}</b><div style="color:#bcdcff;font-size:13px;margin-top:4px">คิดเป็น ${Math.round(sc/E.list.length*100)}% · เลื่อนลงเพื่อดูเฉลยและคำอธิบาย</div></div></div>
+ <div class="filter"><button class="${filter==='all'?'active':''}" onclick="renderExamResult(E.sc,'all')">ทั้งหมด</button><button class="${filter==='wrong'?'active':''}" onclick="renderExamResult(E.sc,'wrong')">เฉพาะข้อที่ผิด (${E.list.length-sc})</button><button class="${filter==='right'?'active':''}" onclick="renderExamResult(E.sc,'right')">เฉพาะข้อที่ถูก (${sc})</button></div>
+ <div class="exam-sheet">${items.map(({q,n,a})=>{const ok=a===q.a;return `<div class="eq"><div class="q-label"><span>ข้อ ${n+1} · ${a==null?'ไม่ได้ตอบ':ok?'ถูก':'ผิด'}</span></div><div class="question">${esc(q.q)}</div><div class="choices">${q.c.map((c,j)=>`<div class="choice ${j===q.a?'correct':j===a?'wrong':''}"><span class="n">${j+1}</span><span>${esc(c)}</span></div>`).join('')}</div><div class="feedback show ${ok?'correct':'wrong'}">${explain(q)||'ไม่มีคำอธิบาย'}</div></div>`}).join('')}</div>`;
+}
+window.renderExamResult=renderExamResult;Object.defineProperty(window,'E',{get:()=>E});
+
+/* ---------- scores ---------- */
+let scoreSubj=null;
+window.myScores=()=>{scoreOwner=null;go('scores')};
+window.backFromScores=()=>{if(scoreOwner){scoreOwner=null;go('admin')}else go('home')};
+function renderScores(){
+ const st=scoreOwner?scoreOwner.state:state;if(!st)return;
+ $('scoreTitle').textContent=scoreOwner?'คะแนนของ '+scoreOwner.nick:'คะแนนของฉัน';
+ $('scoreBack').textContent=scoreOwner?'กลับไปหลังบ้าน':'กลับไปหน้ารายวิชา';
+ if(!scoreSubj||!D.subjects.find(s=>s.id===scoreSubj))scoreSubj=(D.subjects[0]||{}).id;
+ $('scoreSeg').innerHTML=D.subjects.map(s=>`<button class="${s.id===scoreSubj?'active':''}" onclick="setScoreSubj('${s.id}')">${esc(s.code)}</button>`).join('');
+ const s=D.subjects.find(x=>x.id===scoreSubj);if(!s){$('scoreBody').innerHTML='<div class="empty">ยังไม่มีรายวิชา</div>';return}
+ const A=st.attempts.filter(a=>a.s===s.id).sort((a,b)=>a.at-b.at);
+ const best=(kind,set)=>{const a=A.filter(x=>x.kind===kind&&x.set===set);return a.length?Math.max(...a.map(pctOf)):null};
+ const avg=A.length?Math.round(A.reduce((t,a)=>t+a.score/a.total,0)/A.length*100):0;
+ const chs=chaptersOf(s.id);
+ const done=chs.filter(c=>{const q=chSet(c.id);return q&&A.some(a=>a.kind==='ch'&&a.set===q.id)}).length;
+ const color=p=>p==null?'transparent':p>=80?'#2c9a5b':p>=60?'#e3a524':'#d0603f';
+ const bars=chs.map(c=>{const q=chSet(c.id),p=q?best('ch',q.id):null;return `<div class="hb"><span class="lab" title="${esc(c.name)}">บท ${c.no} ${esc(c.name)}</span><span class="track"><span style="width:${p||0}%;background:${color(p)}"></span></span><span class="val">${p==null?'–':p+'%'}</span></div>`}).join('');
+ const exams=examsOf(s.id).map(e=>{const p=best('exam',e.id),{y,s:sm}=semYear(e.name);return `<div class="hb"><span class="lab" title="${esc(e.name)}">${y?(sm.length<3&&sm?'ภาค '+sm:sm)+' / '+y:esc(e.name)}</span><span class="track"><span style="width:${p||0}%;background:#102b4e"></span></span><span class="val">${p==null?'–':p+'%'}</span></div>`}).join('');
+ $('scoreBody').innerHTML=`<div class="stat-row"><div class="stat"><small>ทำไปแล้ว</small><b>${A.length}</b> ครั้ง</div><div class="stat"><small>คะแนนเฉลี่ย</small><b>${avg}%</b></div><div class="stat"><small>บทที่ฝึกแล้ว</small><b>${done}/${chs.length}</b></div><div class="stat"><small>ข้อที่รอทบทวน</small><b id="wcount">–</b></div></div>
+ <div class="chart-card"><h3>พัฒนาการตามเวลา</h3><span class="subtle">คะแนน (%) ทุกครั้งที่ทำ เรียงจากเก่าไปใหม่ · จุดน้ำเงินเข้ม = ข้อสอบจริง · จุดฟ้า = แบบฝึกหัด</span><div id="lineChart" style="position:relative;height:220px"></div></div>
+ <div class="two"><div class="chart-card"><h3>คะแนนแต่ละบท</h3><span class="subtle">คะแนนดีที่สุดของแต่ละบท · เขียว 80%+ · เหลือง 60–79% · ส้ม ต่ำกว่า 60%</span><div class="hbars">${bars||'<span class="subtle">ยังไม่มีบท</span>'}</div></div>
+ <div class="chart-card"><h3>คะแนนข้อสอบจริงรายปี</h3><span class="subtle">คะแนนดีที่สุดของแต่ละชุด</span><div class="hbars">${exams||'<span class="subtle">ยังไม่มีข้อสอบจริง</span>'}</div></div></div>
+ <div class="chart-card" id="wrongCard"><h3>ข้อที่เคยตอบผิด</h3><span class="subtle">กำลังโหลด...</span></div>`;
+ drawLine(A);loadWrongs(s,st);
+}
+window.setScoreSubj=id=>{scoreSubj=id;renderScores()};
+function drawLine(A){
+ const box=$('lineChart');if(!box)return;
+ const draw=()=>{
+  const W=box.clientWidth,H=box.clientHeight,px=34,py=16;
+  if(!A.length){box.innerHTML='<div class="subtle" style="padding:20px 0">ยังไม่มีประวัติการทำ</div>';return}
+  const pts=A.map(pctOf),step=A.length>1?(W-px-14)/(A.length-1):0;
+  const xy=pts.map((p,i)=>[A.length>1?px+i*step:W/2,py+(100-p)/100*(H-py*2)]);
+  box.innerHTML=`<svg width="${W}" height="${H}" style="display:block">${[0,50,100].map(v=>{const y=py+(100-v)/100*(H-py*2);return `<line x1="${px}" x2="${W-8}" y1="${y}" y2="${y}" stroke="#e6eef7"/><text x="${px-8}" y="${y+4}" font-size="11" fill="#8a9bb0" text-anchor="end">${v}</text>`}).join('')}
+  <polyline points="${xy.map(p=>p.join(',')).join(' ')}" fill="none" stroke="#2477d4" stroke-width="2.5" stroke-linejoin="round"/>
+  ${xy.map((p,i)=>`<circle cx="${p[0]}" cy="${p[1]}" r="${A.length>40?3:4.5}" fill="#fff" stroke="${A[i].kind==='exam'?'#102b4e':'#2477d4'}" stroke-width="2.5"><title>${A[i].at.toLocaleDateString('th-TH')} · ${pts[i]}%</title></circle>`).join('')}</svg>`;
+ };
+ draw();if(window._ro)window._ro.disconnect();window._ro=new ResizeObserver(draw);window._ro.observe(box);
+}
+async function loadWrongs(s,st){
+ const card=$('wrongCard');let qs=[];
+ try{
+  const ids=[...st.wrongs];const all=await questionsById(ids);
+  const setIds=new Set(D.qsets.filter(q=>q.subject_id===s.id).map(q=>q.id));qs=all.filter(q=>setIds.has(q.set_id));
+ }catch(e){card.innerHTML='<h3>ข้อที่เคยตอบผิด</h3><span class="subtle">โหลดไม่สำเร็จ</span>';return}
+ if($('wcount'))$('wcount').textContent=qs.length;
+ const from=q=>{const set=D.qsets.find(x=>x.id===q.set_id);if(!set)return'';if(set.kind==='ch'){const c=D.chapters.find(x=>x.id===set.chapter_id);return c?'บทที่ '+c.no:''}const {y,s:sm}=semYear(set.name);return y?(sm.length<3&&sm?'ภาค '+sm:sm)+'/'+y:'ข้อสอบจริง'};
+ card.innerHTML=`<div class="row" style="justify-content:space-between"><div><h3>ข้อที่เคยตอบผิด</h3><span class="subtle" style="margin:0">ทำซ้ำจนถูก ข้อนั้นจะหายจากรายการ</span></div>${qs.length&&!scoreOwner?`<button class="btn sm" id="retryBtn">${ic('i-retry')}ทำข้อที่ผิด (${Math.min(qs.length,30)} ข้อ)</button>`:''}</div>
+ <div style="margin-top:10px">${qs.length?qs.slice(0,25).map(q=>`<div class="wrong-item"><span class="tag">${esc(from(q))}</span><span>${esc(q.q)}</span></div>`).join('')+(qs.length>25?`<div class="subtle" style="padding-top:8px">และอีก ${qs.length-25} ข้อ</div>`:''):'<div class="subtle">ยังไม่มีข้อที่ตอบผิด</div>'}</div>`;
+ const b=$('retryBtn');if(b)b.onclick=()=>{cur=s;$('cCode').textContent=s.code;$('cTitle').textContent=s.th;$('cEn').textContent=s.en;$('cPill').textContent=chaptersOf(s.id).length+' บท';go('course');document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x.dataset.t==='practice'));['video','practice','exam'].forEach(x=>$('t-'+x).style.display=x==='practice'?'':'none');startQuiz(null,shuffle(qs).slice(0,30),'ทบทวนข้อที่เคยผิด')};
+}
+
+/* ================= ADMIN ================= */
+let isAdmin=false;
+async function checkAdmin(){const {data}=await sb.auth.getSession();const s=data.session;isAdmin=!!(s&&s.user&&s.user.app_metadata&&s.user.app_metadata.role==='admin');return isAdmin}
+async function openAdmin(){
+ if(await checkAdmin()){go('admin');atab('subj');return}
+ modal(`<h3>เข้าหลังบ้าน</h3><form onsubmit="event.preventDefault();adminLogin()"><div class="field"><label for="admPw">รหัสผ่านแอดมิน</label><input id="admPw" type="password" autocomplete="current-password"></div><div class="err" id="admErr"></div><div class="row" style="justify-content:flex-end"><button type="button" class="btn ghost" onclick="closeModal()">ยกเลิก</button><button class="btn" id="admBtn">เข้าสู่ระบบ</button></div></form><div class="hint">ใช้รหัสเดียวกับหลังบ้านเว็บภาษาจีน · เข้าครั้งเดียว เครื่องนี้จะจำไว้</div>`);
+ setTimeout(()=>$('admPw')&&$('admPw').focus(),50);
+}
+window.openAdmin=openAdmin;
+async function adminLogin(){
+ $('admBtn').disabled=true;$('admErr').textContent='';
+ const r=await sb.auth.signInWithPassword({email:ADMIN_EMAIL,password:$('admPw').value});
+ $('admBtn').disabled=false;
+ if(r.error||!(await checkAdmin())){$('admErr').textContent='รหัสผ่านไม่ถูกต้อง';return}
+ closeModal();go('admin');atab('subj');
+}
+window.adminLogin=adminLogin;
+async function adminLogout(){await sb.auth.signOut();isAdmin=false;go(learner?'home':'login')}
+window.adminLogout=adminLogout;
+function atab(t){document.querySelectorAll('.anav button').forEach(b=>b.classList.toggle('active',b.dataset.a===t));document.querySelectorAll('.apanel').forEach(p=>p.classList.toggle('active',p.id==='a-'+t));({subj:aSubj,lesson:aLesson,quiz:aQuiz,users:aUsers})[t]()}
+window.atab=atab;
+async function refresh(){await loadAll();Object.keys(qcache).forEach(k=>delete qcache[k])}
+const fail=(r,msg='บันทึกไม่สำเร็จ')=>{if(r&&r.error){console.error(r.error);toast(msg+': '+(r.error.message||''));return true}return false};
+
+/* ----- seed import ----- */
+async function importSeeds(){
+ const box=$('importStatus');const btn=$('importBtn');btn.disabled=true;
+ const log=m=>box.textContent=m;
+ try{
+  for(const [i,url] of SEEDS.entries()){
+   log('กำลังโหลดไฟล์ '+(i+1)+'/'+SEEDS.length+' ...');
+   const d=await (await fetch(url)).json();
+   if(D.subjects.some(s=>s.code===d.code)){log(d.code+' มีอยู่แล้ว ข้าม');continue}
+   let r=await sb.from('subjects').insert({code:d.code,th:d.th,en:d.en,icon:d.icon,sort:d.sort}).select().single();if(fail(r))return;const sid=r.data.id;
+   r=await sb.from('chapters').insert(d.chapters.map(c=>({subject_id:sid,no:c.no,name:c.name}))).select();if(fail(r))return;
+   const chMap={};r.data.forEach(c=>chMap[c.no]=c.id);
+   const sets=d.chapters.map((c,k)=>({subject_id:sid,kind:'ch',chapter_id:chMap[c.no],name:c.name,sort:k})).concat(d.exams.map((e,k)=>({subject_id:sid,kind:'exam',name:e.name,sort:k})));
+   r=await sb.from('qsets').insert(sets).select();if(fail(r))return;
+   const setRows=r.data;const qrows=[];
+   d.chapters.forEach(c=>{const st=setRows.find(x=>x.kind==='ch'&&x.chapter_id===chMap[c.no]);c.qs.forEach((q,n)=>qrows.push({set_id:st.id,no:n+1,q:q[0],c:q[1],a:q[2],why:q[3],easy:q[4],src:q[5]||''}))});
+   d.exams.forEach(e=>{const st=setRows.find(x=>x.kind==='exam'&&x.name===e.name);e.qs.forEach((q,n)=>qrows.push({set_id:st.id,no:n+1,q:q[0],c:q[1],a:q[2],why:q[3],easy:q[4],src:''}))});
+   for(let k=0;k<qrows.length;k+=300){log(d.code+': บันทึกข้อสอบ '+Math.min(k+300,qrows.length)+'/'+qrows.length);r=await sb.from('questions').insert(qrows.slice(k,k+300));if(fail(r))return}
+  }
+  await refresh();log('นำเข้าเสร็จแล้ว');toast('นำเข้าข้อมูลเรียบร้อย');aSubj();
+ }catch(e){console.error(e);log('เกิดข้อผิดพลาด: '+e.message)}finally{btn.disabled=false}
+}
+window.importSeeds=importSeeds;
+
+/* ----- subjects ----- */
+function aSubj(){
+ const missing=D.subjects.length<3;
+ $('a-subj').innerHTML=`${missing?`<div class="import-box"><b style="color:var(--navy)">นำเข้าข้อมูลเริ่มต้น</b><p class="subtle" style="font-size:13px;line-height:1.6;margin:6px 0 12px">เพิ่ม POL 1101, RAM 1141, RAM 1201 พร้อมบทเรียน แบบฝึกหัดรายบท และข้อสอบจริงทุกชุดจากไฟล์ของพี่ (กดครั้งเดียว ใช้เวลาประมาณ 1 นาที วิชาที่มีอยู่แล้วจะข้าม)</p><button class="btn" id="importBtn" onclick="importSeeds()">${ic('i-upload')}นำเข้าข้อมูล</button> <span class="subtle" id="importStatus" style="margin-left:8px"></span></div>`:''}
+ <div class="panel-heading"><h3>รายวิชา</h3><button class="btn sm" onclick="editSubj()">${ic('i-plus')}เพิ่มวิชา</button></div>
+ ${D.subjects.map(s=>`<div class="list-row"><div class="s-icon" style="position:static">${subjIcon(s)}</div><div class="t"><b>${esc(s.code)} · ${esc(s.th)}</b><small>${esc(s.en)} · ${chaptersOf(s.id).length} บท · ข้อสอบจริง ${examsOf(s.id).length} ชุด</small></div><button class="icon-btn" onclick="moveSubj('${s.id}',-1)" title="เลื่อนขึ้น">${ic('i-up')}</button><button class="icon-btn" onclick="editSubj('${s.id}')" title="แก้ไข">${ic('i-edit')}</button></div>`).join('')||'<div class="empty">ยังไม่มีรายวิชา</div>'}`;
+}
+window.moveSubj=async(id,d)=>{const L=[...D.subjects];const i=L.findIndex(s=>s.id===id),j=i+d;if(j<0||j>=L.length)return;[L[i],L[j]]=[L[j],L[i]];await Promise.all(L.map((s,k)=>sb.from('subjects').update({sort:k}).eq('id',s.id)));await refresh();aSubj()};
+let pickIcon='book',pickImg='',pickFile=null;
+function editSubj(id){
+ const s=id?D.subjects.find(x=>x.id===id):{code:'',th:'',en:'',icon:'book',img:''};pickIcon=s.icon||'book';pickImg=s.img||'';pickFile=null;
+ modal(`<h3>${id?'แก้ไขวิชา':'เพิ่มวิชา'}</h3>
+ <div class="field"><label>รหัสวิชา</label><input id="fCode" value="${esc(s.code)}" placeholder="เช่น POL 1101"></div>
+ <div class="field"><label>ชื่อวิชา (ภาษาไทย)</label><input id="fTh" value="${esc(s.th)}"></div>
+ <div class="field"><label>ชื่อวิชา (ภาษาอังกฤษ)</label><input id="fEn" value="${esc(s.en)}"></div>
+ <div class="field"><label>ไอคอน · เลือกจากชุดไอคอน หรืออัปโหลดรูปเอง</label>
+  <div class="icon-pick" id="iconPick">${ICONS.map(n=>`<button type="button" data-n="${n}" class="${!pickImg&&n===pickIcon?'active':''}">${ic('s-'+n)}</button>`).join('')}</div>
+  <label class="upload">${ic('i-upload')}อัปโหลดรูปไอคอนเอง<input type="file" accept="image/*" hidden id="upInp"></label><div id="upPrev" style="margin-top:8px">${pickImg?`<img src="${esc(pickImg)}" style="width:46px;height:46px;border-radius:12px;object-fit:cover">`:''}</div></div>
+ <div class="row" style="justify-content:space-between;margin-top:6px">${id?`<button class="btn danger sm" onclick="delSubj('${id}')">${ic('i-trash')}ลบวิชา</button>`:'<span></span>'}<div class="row"><button class="btn ghost" onclick="closeModal()">ยกเลิก</button><button class="btn" id="saveSubjBtn" onclick="saveSubj(${id?`'${id}'`:'null'})">บันทึก</button></div></div>`);
+ $('iconPick').querySelectorAll('button').forEach(b=>b.onclick=()=>{pickIcon=b.dataset.n;pickImg='';pickFile=null;$('iconPick').querySelectorAll('button').forEach(x=>x.classList.remove('active'));b.classList.add('active');$('upPrev').innerHTML=''});
+ $('upInp').onchange=e=>{const f=e.target.files[0];if(!f)return;if(f.size>2e6){toast('รูปใหญ่เกิน 2MB');return}pickFile=f;$('iconPick').querySelectorAll('button').forEach(x=>x.classList.remove('active'));$('upPrev').innerHTML=`<img src="${URL.createObjectURL(f)}" style="width:46px;height:46px;border-radius:12px;object-fit:cover">`};
+}
+window.editSubj=editSubj;
+async function saveSubj(id){
+ const d={code:$('fCode').value.trim(),th:$('fTh').value.trim(),en:$('fEn').value.trim(),icon:pickIcon,img:pickImg};
+ if(!d.code||!d.th){toast('ใส่รหัสและชื่อวิชาภาษาไทยก่อนนะ');return}
+ $('saveSubjBtn').disabled=true;
+ if(pickFile){const ext=(pickFile.name.split('.').pop()||'png').toLowerCase().replace(/[^a-z0-9]/g,'');const path=crypto.randomUUID()+'.'+ext;
+  const u=await sb.storage.from('icons').upload(path,pickFile,{contentType:pickFile.type,upsert:false});if(fail(u,'อัปโหลดรูปไม่สำเร็จ')){$('saveSubjBtn').disabled=false;return}
+  d.img=sb.storage.from('icons').getPublicUrl(path).data.publicUrl}
+ const r=id?await sb.from('subjects').update(d).eq('id',id):await sb.from('subjects').insert({...d,sort:D.subjects.length});
+ if(fail(r)){$('saveSubjBtn').disabled=false;return}
+ await refresh();closeModal();aSubj();toast('บันทึกแล้ว');
+}
+window.saveSubj=saveSubj;
+window.delSubj=async id=>{const s=D.subjects.find(x=>x.id===id);modal(`<h3>ลบวิชา ${esc(s.code)}?</h3><p class="subtle" style="font-size:14px;line-height:1.7">บทเรียน วิดีโอ ข้อสอบ และคะแนนของวิชานี้จะถูกลบทั้งหมด กู้คืนไม่ได้</p><div class="row" style="justify-content:flex-end"><button class="btn ghost" onclick="closeModal()">ยกเลิก</button><button class="btn danger" onclick="reallyDelSubj('${id}')">ลบเลย</button></div>`)};
+window.reallyDelSubj=async id=>{const r=await sb.from('subjects').delete().eq('id',id);if(fail(r,'ลบไม่สำเร็จ'))return;await refresh();closeModal();aSubj();toast('ลบวิชาแล้ว')};
+
+/* ----- lessons ----- */
+let aS=null;
+const subjSelect=fn=>{if(!aS||!D.subjects.find(s=>s.id===aS))aS=(D.subjects[0]||{}).id;return `<div class="field" style="max-width:420px"><label>เลือกวิชา</label><select onchange="aS=this.value;${fn}()">${D.subjects.map(s=>`<option value="${s.id}" ${s.id===aS?'selected':''}>${esc(s.code)} ${esc(s.th)}</option>`).join('')}</select></div>`};
+Object.defineProperty(window,'aS',{get:()=>aS,set:v=>aS=v});
+function aLesson(){
+ const sel=subjSelect('aLesson');const s=D.subjects.find(x=>x.id===aS);
+ if(!s){$('a-lesson').innerHTML='<div class="empty">ยังไม่มีวิชา</div>';return}
+ $('a-lesson').innerHTML=`<div class="panel-heading"><h3>บทเรียน & วิดีโอ</h3><button class="btn sm" onclick="editLesson()">${ic('i-plus')}เพิ่มบท</button></div>${sel}
+ ${chaptersOf(s.id).map(c=>{const k=clipsOf(c.id);return `<div class="list-row"><span class="lesson-no">${pad(c.no)}</span><div class="t"><b>${esc(c.name)}</b><small>${k.length?'วิดีโอ '+k.length+' ตอน':'ยังไม่มีวิดีโอ'}${c.note?' · มีโน้ต':''}${c.pdf?' · มี PDF':''}</small></div><button class="icon-btn" onclick="editLesson(${c.id})">${ic('i-edit')}</button></div>`}).join('')||'<div class="empty">ยังไม่มีบท</div>'}`;
+}
+window.aLesson=aLesson;
+const clipRow=(k={title:'',yt:''})=>`<div class="clip-row"><input placeholder="ชื่อตอน เช่น ตอนที่ 1" value="${esc(k.title)}"><input placeholder="ลิงก์ YouTube" value="${k.yt?'https://youtu.be/'+esc(ytId(k.yt)):''}"><button type="button" class="icon-btn" onclick="this.parentNode.remove()">${ic('i-trash')}</button></div>`;
+window.clipRow=clipRow;
+function editLesson(id){
+ const chs=chaptersOf(aS),c=id?D.chapters.find(x=>x.id===id):{no:(chs.length?Math.max(...chs.map(x=>x.no)):0)+1,name:'',note:'',pdf:''};
+ const k=id?clipsOf(id):[];
+ modal(`<h3>${id?'แก้ไขบทที่ '+c.no:'เพิ่มบท'}</h3>
+ <div class="grid2" style="grid-template-columns:110px 1fr"><div class="field"><label>บทที่</label><input id="lNo" type="number" min="1" value="${c.no}"></div><div class="field"><label>ชื่อบท</label><input id="lName" value="${esc(c.name)}"></div></div>
+ <div class="field"><label>วิดีโอ (ใส่ได้หลายตอน)</label><div id="clipBox">${(k.length?k:[{title:'ตอนที่ 1',yt:''}]).map(clipRow).join('')}</div><button type="button" class="btn ghost sm" onclick="clipBox.insertAdjacentHTML('beforeend',clipRow({title:'ตอนที่ '+(clipBox.children.length+1),yt:''}))">${ic('i-plus')}เพิ่มตอน</button></div>
+ <div class="field"><label>โน้ตสั้น ๆ ใต้วิดีโอ</label><textarea id="lNote" rows="4">${esc(c.note)}</textarea></div>
+ <div class="field"><label>ลิงก์ PDF สรุป (Google Drive ฯลฯ)</label><input id="lPdf" value="${esc(c.pdf)}" placeholder="https://drive.google.com/..."></div>
+ <div class="row" style="justify-content:space-between">${id?`<button class="btn danger sm" onclick="delLesson(${id})">${ic('i-trash')}ลบบท</button>`:'<span></span>'}<div class="row"><button class="btn ghost" onclick="closeModal()">ยกเลิก</button><button class="btn" id="saveLesBtn" onclick="saveLesson(${id||'null'})">บันทึก</button></div></div>`);
+}
+window.editLesson=editLesson;
+async function saveLesson(id){
+ const clips=[...$('clipBox').querySelectorAll('.clip-row')].map((r,i)=>{const [a,b]=r.querySelectorAll('input');return{title:a.value.trim()||'ตอนที่ '+(i+1),yt:ytId(b.value.trim()),raw:b.value.trim()}});
+ const bad=clips.find(c=>c.raw&&!c.yt);if(bad){toast('ลิงก์ YouTube ไม่ถูกต้อง: '+bad.title);return}
+ const d={no:parseInt($('lNo').value)||1,name:$('lName').value.trim(),note:$('lNote').value.trim(),pdf:$('lPdf').value.trim()};
+ if(!d.name){toast('ใส่ชื่อบทก่อนนะ');return}
+ if(d.pdf&&!/^https?:\/\//.test(d.pdf)){toast('ลิงก์ PDF ต้องขึ้นต้นด้วย https://');return}
+ $('saveLesBtn').disabled=true;let cid=id,r;
+ if(id){r=await sb.from('chapters').update(d).eq('id',id);if(fail(r)){$('saveLesBtn').disabled=false;return}}
+ else{r=await sb.from('chapters').insert({...d,subject_id:aS}).select().single();if(fail(r)){$('saveLesBtn').disabled=false;return}cid=r.data.id;
+  await sb.from('qsets').insert({subject_id:aS,kind:'ch',chapter_id:cid,name:d.name,sort:d.no})}
+ if(id)await sb.from('qsets').update({name:d.name}).eq('kind','ch').eq('chapter_id',id);
+ r=await sb.from('clips').delete().eq('chapter_id',cid);if(fail(r))return;
+ const rows=clips.filter(c=>c.yt).map((c,i)=>({chapter_id:cid,sort:i,title:c.title,yt:c.yt}));
+ if(rows.length){r=await sb.from('clips').insert(rows);if(fail(r))return}
+ await refresh();closeModal();aLesson();toast('บันทึกแล้ว');
+}
+window.saveLesson=saveLesson;
+window.delLesson=id=>{const c=D.chapters.find(x=>x.id===id);modal(`<h3>ลบบทที่ ${c.no}?</h3><p class="subtle" style="font-size:14px;line-height:1.7">วิดีโอ และแบบฝึกหัดของบทนี้จะถูกลบด้วย</p><div class="row" style="justify-content:flex-end"><button class="btn ghost" onclick="closeModal()">ยกเลิก</button><button class="btn danger" onclick="reallyDelLesson(${id})">ลบเลย</button></div>`)};
+window.reallyDelLesson=async id=>{const r=await sb.from('chapters').delete().eq('id',id);if(fail(r,'ลบไม่สำเร็จ'))return;await refresh();closeModal();aLesson();toast('ลบบทแล้ว')};
+
+/* ----- questions ----- */
+let aQmode='ch';
+function aQuiz(){
+ const sel=subjSelect('aQuiz');const s=D.subjects.find(x=>x.id===aS);
+ if(!s){$('a-quiz').innerHTML='<div class="empty">ยังไม่มีวิชา</div>';return}
+ const sets=aQmode==='ch'?chaptersOf(s.id).map(c=>({set:chSet(c.id),label:'บทที่ '+c.no+' '+c.name})).filter(x=>x.set):examsOf(s.id).map(e=>({set:e,label:e.name}));
+ $('a-quiz').innerHTML=`<div class="panel-heading"><h3>ข้อสอบ</h3></div>${sel}
+ <div class="seg"><button class="${aQmode==='ch'?'active':''}" onclick="setQmode('ch')">แบบฝึกหัดรายบท</button><button class="${aQmode==='ex'?'active':''}" onclick="setQmode('ex')">ข้อสอบจริงรายปี</button></div>
+ ${aQmode==='ex'?`<div style="margin-bottom:10px"><button class="btn sm" onclick="addExamSet()">${ic('i-plus')}เพิ่มชุดข้อสอบ</button></div>`:''}
+ ${sets.map(x=>`<div class="list-row"><div class="t"><b>${esc(x.label)}</b><small>${D.counts[x.set.id]||0} ข้อ</small></div><button class="btn ghost sm" onclick="openSet(${x.set.id})">${ic('i-edit')}ดู / แก้ไข</button><button class="btn ghost sm" onclick="editQ(${x.set.id})">${ic('i-plus')}ทีละข้อ</button><button class="btn ghost sm" onclick="bulkQ(${x.set.id})">${ic('i-upload')}วางหลายข้อ</button></div>`).join('')||'<div class="empty">ยังไม่มีชุดข้อสอบ</div>'}`;
+}
+window.aQuiz=aQuiz;window.setQmode=m=>{aQmode=m;aQuiz()};
+window.addExamSet=(id)=>{const e=id?D.qsets.find(x=>x.id===id):null;modal(`<h3>${e?'แก้ไขชื่อชุดข้อสอบ':'เพิ่มชุดข้อสอบจริง'}</h3>${e?`<div class="field"><label>ชื่อชุด</label><input id="esName" value="${esc(e.name)}"></div>`:`<div class="grid2"><div class="field"><label>ประเภท</label><select id="esType"><option>ข้อสอบไล่</option><option>ข้อสอบซ่อม</option><option>ข้อสอบ</option></select></div><div class="field"><label>ภาคเรียน</label><select id="esSem"><option>ภาค 1</option><option>ภาค 2</option><option>ภาคฤดูร้อน</option><option>ภาคซ่อม 1</option><option>ภาคซ่อม 2</option></select></div></div><div class="field"><label>ปีการศึกษา</label><input id="esYr" inputmode="numeric" placeholder="2568"></div>`}
+ <div class="row" style="justify-content:space-between">${e?`<button class="btn danger sm" onclick="delSet(${e.id})">${ic('i-trash')}ลบชุดนี้</button>`:'<span></span>'}<div class="row"><button class="btn ghost" onclick="closeModal()">ยกเลิก</button><button class="btn" onclick="saveExamSet(${e?e.id:'null'})">บันทึก</button></div></div>`)};
+window.saveExamSet=async id=>{let r;if(id){const n=$('esName').value.trim();if(!n)return;r=await sb.from('qsets').update({name:n}).eq('id',id)}else{const y=$('esYr').value.trim();if(!/^\d{4}$/.test(y)){toast('ใส่ปีการศึกษา 4 หลัก');return}r=await sb.from('qsets').insert({subject_id:aS,kind:'exam',name:$('esType').value+' '+$('esSem').value+' ปีการศึกษา '+y,sort:-Number(y)})}
+ if(fail(r))return;await refresh();closeModal();aQuiz();toast('บันทึกแล้ว')};
+window.delSet=id=>{modal(`<h3>ลบชุดข้อสอบนี้?</h3><p class="subtle" style="font-size:14px">ข้อสอบทุกข้อในชุดนี้จะถูกลบ</p><div class="row" style="justify-content:flex-end"><button class="btn ghost" onclick="closeModal()">ยกเลิก</button><button class="btn danger" onclick="reallyDelSet(${id})">ลบเลย</button></div>`)};
+window.reallyDelSet=async id=>{const r=await sb.from('qsets').delete().eq('id',id);if(fail(r,'ลบไม่สำเร็จ'))return;await refresh();closeModal();aQuiz();toast('ลบแล้ว')};
+const setLabel=id=>{const s=D.qsets.find(x=>x.id===id);if(!s)return'';if(s.kind==='ch'){const c=D.chapters.find(x=>x.id===s.chapter_id);return 'บทที่ '+(c?c.no:'')+' '+s.name}return s.name};
+async function openSet(id){
+ modal(`<h3>${esc(setLabel(id))}</h3><div id="setList"></div>`,true);loading($('setList'));
+ delete qcache[id];const qs=await questionsOf([id]);const s=D.qsets.find(x=>x.id===id);
+ $('setList').innerHTML=`<div class="row" style="margin-bottom:12px"><button class="btn sm" onclick="editQ(${id})">${ic('i-plus')}เพิ่มข้อ</button><button class="btn ghost sm" onclick="bulkQ(${id})">${ic('i-upload')}วางหลายข้อ</button>${s.kind==='exam'?`<button class="btn ghost sm" onclick="addExamSet(${id})">${ic('i-edit')}แก้ชื่อ / ลบชุด</button>`:''}<button class="btn ghost sm" onclick="closeModal()">ปิด</button></div>
+ ${qs.map((q,n)=>`<div class="qrow"><span class="lesson-no" style="width:32px;height:32px">${n+1}</span><div class="t">${esc(q.q)}<small>ตอบข้อ ${q.a+1}: ${esc(q.c[q.a]||'')}${q.src?' · '+esc(q.src):''}</small></div><button class="icon-btn" onclick="editQ(${id},${q.id})">${ic('i-edit')}</button></div>`).join('')||'<div class="empty">ยังไม่มีข้อสอบ</div>'}`;
+}
+window.openSet=openSet;
+async function editQ(setId,qid){
+ const q=qid?(qcache[setId]||[]).find(x=>x.id===qid):{q:'',c:['','','','',''],a:0,why:'',easy:'',src:''};
+ const c=[...q.c];while(c.length<5)c.push('');
+ modal(`<h3>${qid?'แก้ไขข้อสอบ':'เพิ่มข้อสอบ'}</h3><div class="subtle" style="margin:-8px 0 12px">${esc(setLabel(setId))}</div>
+ <div class="field"><label>คำถาม</label><textarea id="eqQ" rows="3">${esc(q.q)}</textarea></div>
+ ${c.map((x,n)=>`<div class="field" style="display:flex;gap:8px;align-items:center;margin-bottom:9px"><input type="radio" name="eqA" value="${n}" style="width:20px;height:20px;accent-color:#2477d4;flex:none" ${n===q.a?'checked':''}><input class="eqC" value="${esc(x)}" placeholder="ตัวเลือก ${n+1}${n===4?' (ไม่ใส่ก็ได้)':''}"></div>`).join('')}
+ <div class="subtle" style="margin:-2px 0 12px">กดวงกลมหน้าตัวเลือกที่ถูก</div>
+ <div class="field"><label>คำอธิบายเฉลย</label><textarea id="eqWhy" rows="3">${esc(q.why)}</textarea></div>
+ <div class="field"><label>สรุปง่ายๆ</label><input id="eqEasy" value="${esc(q.easy)}"></div>
+ <div class="field"><label>มาจากข้อสอบชุด (ไม่ใส่ก็ได้)</label><input id="eqSrc" value="${esc(q.src)}" placeholder="เช่น ภาค 2/2568 ข้อ 12"></div>
+ <div class="row" style="justify-content:space-between">${qid?`<button class="btn danger sm" onclick="delQ(${setId},${qid})">${ic('i-trash')}ลบข้อนี้</button>`:'<span></span>'}<div class="row"><button class="btn ghost" onclick="openSet(${setId})">ยกเลิก</button><button class="btn" onclick="saveQ(${setId},${qid||'null'})">บันทึก</button></div></div>`);
+}
+window.editQ=editQ;
+window.saveQ=async(setId,qid)=>{
+ const cs=[...document.querySelectorAll('.eqC')].map(x=>x.value.trim());const a=+((document.querySelector('input[name=eqA]:checked')||{}).value||0);
+ while(cs.length&&!cs[cs.length-1])cs.pop();
+ const d={q:$('eqQ').value.trim(),c:cs,a,why:$('eqWhy').value.trim(),easy:$('eqEasy').value.trim(),src:$('eqSrc').value.trim()};
+ if(!d.q||cs.length<2||cs.some(x=>!x)){toast('ใส่คำถามและตัวเลือกให้ครบ (อย่างน้อย 2 ตัวเลือก)');return}
+ if(a>=cs.length){toast('ตัวเลือกที่ถูกต้องว่างอยู่');return}
+ const r=qid?await sb.from('questions').update(d).eq('id',qid):await sb.from('questions').insert({...d,set_id:setId,no:(D.counts[setId]||0)+1});
+ if(fail(r))return;await refresh();toast('บันทึกแล้ว');openSet(setId);aQuiz();
+};
+window.delQ=async(setId,qid)=>{const r=await sb.from('questions').delete().eq('id',qid);if(fail(r,'ลบไม่สำเร็จ'))return;await refresh();toast('ลบแล้ว');openSet(setId);aQuiz()};
+function parseBulk(txt){
+ const out=[];let q=null,mode='';
+ const lines=txt.replace(/\r/g,'').split('\n').map(l=>l.trim()).filter(Boolean);
+ for(const l of lines){
+  let m;
+  if(m=l.match(/^ตอบ\s*(?:ข้อ)?\s*([1-5])/)){if(q)q.a=+m[1]-1;mode='';continue}
+  if(m=l.match(/^(?:อธิบาย|คำอธิบาย)\s*:?\s*(.*)$/)){if(q)q.why=m[1];mode='why';continue}
+  if(m=l.match(/^สรุป(?:ง่ายๆ|ง่าย ๆ)?\s*:?\s*(.*)$/)){if(q)q.easy=m[1];mode='easy';continue}
+  if(/^[1-5]\)/.test(l)){if(q){l.split(/\s+(?=[1-5]\))/).forEach(p=>{const mm=p.match(/^([1-5])\)\s*(.*)$/);if(mm)q.c[+mm[1]-1]=mm[2]})}mode='c';continue}
+  if(m=l.match(/^(\d+)[.)]\s*(.+)$/)){q={q:m[2],c:[],a:null,why:'',easy:''};out.push(q);mode='q';continue}
+  if(q){if(mode==='why')q.why+=' '+l;else if(mode==='easy')q.easy+=' '+l;else if(mode==='q')q.q+=' '+l;else if(mode==='c'&&q.c.length)q.c[q.c.length-1]+=' '+l}
+ }
+ return out.map(q=>({...q,c:q.c.filter(x=>x!=null)}));
+}
+function bulkQ(setId){
+ modal(`<h3>วางข้อสอบทีละหลายข้อ</h3><div class="subtle" style="margin:-8px 0 12px">${esc(setLabel(setId))}</div>
+ <div class="bulk-help">รูปแบบที่ระบบอ่านได้ (เว้นบรรทัดระหว่างข้อได้):
+1. คำถาม...
+1) ตัวเลือก  2) ตัวเลือก  3) ตัวเลือก  4) ตัวเลือก  5) ตัวเลือก
+ตอบ 2
+อธิบาย ...
+สรุป ...</div>
+ <div class="field"><textarea id="bulkTxt" rows="10" placeholder="วางข้อความตรงนี้"></textarea></div>
+ <div id="bulkPrev" class="subtle" style="margin-bottom:10px"></div>
+ <div class="row" style="justify-content:flex-end"><button class="btn ghost" onclick="closeModal()">ยกเลิก</button><button class="btn ghost" onclick="previewBulk()">ตรวจ</button><button class="btn" id="bulkBtn" onclick="saveBulk(${setId})" disabled>นำเข้า</button></div>`);
+}
+window.bulkQ=bulkQ;
+window.previewBulk=()=>{const qs=parseBulk($('bulkTxt').value);const bad=qs.map((q,i)=>(q.c.length<2||q.a==null||q.a>=q.c.length)?i+1:0).filter(Boolean);
+ $('bulkPrev').innerHTML=`พบ ${qs.length} ข้อ${bad.length?` · <span style="color:var(--bad)">ข้อที่ยังไม่ครบ (ตัวเลือกหรือคำตอบ): ${bad.join(', ')}</span>`:' · พร้อมนำเข้า'}`;$('bulkBtn').disabled=!qs.length||bad.length>0;window._bulk=qs};
+window.saveBulk=async setId=>{const qs=window._bulk||[];const base=D.counts[setId]||0;const r=await sb.from('questions').insert(qs.map((q,i)=>({set_id:setId,no:base+i+1,q:q.q,c:q.c,a:q.a,why:q.why.trim(),easy:q.easy.trim(),src:''})));if(fail(r))return;await refresh();toast('นำเข้า '+qs.length+' ข้อแล้ว');openSet(setId);aQuiz()};
+
+/* ----- learners ----- */
+let USERS=[];
+async function aUsers(){
+ const box=$('a-users');loading(box);
+ const r=await sb.rpc('admin_learners');if(r.error){box.innerHTML='<div class="empty">โหลดไม่สำเร็จ</div>';return}
+ USERS=r.data||[];
+ const d=t=>t?new Date(t).toLocaleString('th-TH',{dateStyle:'medium',timeStyle:'short'}):'';
+ box.innerHTML=`<div class="panel-heading"><h3>ผู้เรียน & คะแนน</h3><div class="row"><span class="subtle">${USERS.length} คน</span><button class="btn sm" onclick="exportCsv()">${ic('i-download')}Export ตาราง</button></div></div>
+ ${USERS.length?`<div class="table-wrap"><table><thead><tr><th>ชื่อเล่น</th><th>อีเมล</th><th>เบอร์</th><th>เข้าใช้ล่าสุด</th><th>ทำไปแล้ว</th><th>เฉลี่ย</th><th></th></tr></thead><tbody>
+ ${USERS.map((u,i)=>`<tr><td><b>${esc(u.nick)}</b></td><td>${esc(u.email)}</td><td>${esc(u.phone)}</td><td>${d(u.last_seen)}</td><td>${u.cnt} ครั้ง</td><td>${u.avg==null?'–':u.avg+'%'}</td><td><button class="btn ghost sm" onclick="viewUser(${i})">ดูคะแนน</button> <button class="btn danger sm" onclick="delUser(${i})" title="ลบ">${ic('i-trash')}</button></td></tr>`).join('')}
+ </tbody></table></div>`:'<div class="empty">ยังไม่มีผู้เรียน</div>'}`;
+}
+window.viewUser=async i=>{const u=USERS[i];const r=await sb.rpc('learner_state',{p_token:u.token});if(r.error||!r.data){toast('โหลดไม่สำเร็จ');return}scoreOwner={nick:u.nick,state:normState(r.data)};go('scores')};
+window.delUser=i=>{const u=USERS[i];modal(`<h3>ลบ ${esc(u.nick)}?</h3><p class="subtle" style="font-size:14px">ข้อมูลและคะแนนทั้งหมดของคนนี้จะถูกลบ</p><div class="row" style="justify-content:flex-end"><button class="btn ghost" onclick="closeModal()">ยกเลิก</button><button class="btn danger" onclick="reallyDelUser('${u.id}')">ลบเลย</button></div>`)};
+window.reallyDelUser=async id=>{const r=await sb.from('learners').delete().eq('id',id);if(fail(r,'ลบไม่สำเร็จ'))return;closeModal();aUsers();toast('ลบแล้ว')};
+window.exportCsv=()=>{const d=t=>t?new Date(t).toLocaleString('th-TH'):'';
+ const rows=[['ชื่อเล่น','อีเมล','เบอร์','สมัครเมื่อ','เข้าใช้ล่าสุด','จำนวนครั้งที่ทำ','คะแนนเฉลี่ย (%)']].concat(USERS.map(u=>[u.nick,u.email,"'"+u.phone,d(u.created_at),d(u.last_seen),u.cnt,u.avg??'']));
+ const b=new Blob(['﻿'+rows.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\n')],{type:'text/csv;charset=utf-8'});
+ const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='ram-exam-students.csv';document.body.appendChild(a);a.click();a.remove()};
+
+/* ---------- boot ---------- */
+(async()=>{
+ $('mainWrap').style.display='';loading($('subjectGrid'));
+ try{await loadAll()}catch(e){console.error(e);document.body.insertAdjacentHTML('afterbegin','<div style="background:#a43e25;color:#fff;padding:10px;text-align:center">เชื่อมต่อฐานข้อมูลไม่สำเร็จ ลองรีเฟรชอีกครั้ง</div>')}
+ await checkAdmin();
+ const tok=ls.get('ramexam-token');
+ if(tok)await startLearner(tok);else go('login');
+})();
+}
+</script>
+</body>
+</html>

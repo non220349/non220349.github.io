@@ -1,0 +1,16 @@
+name: keep-ram-exam-awake
+# Supabase free projects pause after 7 days without activity.
+# This pings the ram-exam database twice a week so the site stays available.
+on:
+  schedule:
+    - cron: "23 4 * * 2,5"
+  workflow_dispatch:
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ping Supabase
+        run: |
+          curl -fsS -X POST "https://zjmyvxhaqglsrexyoqat.supabase.co/rest/v1/rpc/qset_counts" \
+            -H "apikey: sb_publishable_HMC8BUr8SZRqkNdhE7R5Wg_-FAg240t" \
+            -H "Content-Type: application/json" -d '{}' -o /dev/null -w "%{http_code}\n"
